@@ -4,7 +4,7 @@
 # Keep each item on one line. status: done | todo | partial | n/a (n/a needs a note).
 standard: "1.2.0"
 name: "catalytic-register-frontiers"
-description: "Zero-Mathlib Lean 4.35 formalization and exact-arithmetic verification of prime-field digit-sum dichotomy and improved 3-register powering exponents in passive catalytic register programs."
+description: "Zero-Mathlib Lean 4.35 formalization (48 theorems / 50 audited declarations across 23 core modules + 28 standalone Palomar Comparator theorems) and exact-arithmetic verification of finite-field & char-0 dichotomies, uniform all-t 3-register separation, sub-0.70 4-register Trotter powering & optimality, true non-commuting-catalyst matrix lifts, char-p 3-access breakdown, and quantum catalytic unitaries."
 owner: "0thernes"
 year: 2026
 project_type: research
@@ -34,7 +34,7 @@ items:
   A05: {status: n/a, note: "Research proof repository with vector figures in paper/figures/, no interactive UI"}
   A06: {status: done, evidence: "LICENSE (Apache-2.0 code + CC-BY-4.0 prose/figures)"}
   A07: {status: done, evidence: "CHANGELOG.md"}
-  A08: {status: done, evidence: "VERSION 1.0.1 matches CHANGELOG.md and CITATION.cff"}
+  A08: {status: done, evidence: "VERSION 3.0.0 matches CHANGELOG.md, pyproject.toml, lean/lakefile.toml, lean/formalization.yaml, and CITATION.cff"}
   A09: {status: done, evidence: "tests/test_all.py"}
   A10: {status: done, evidence: ".github/workflows/ci.yml runs on push (informational)"}
   A11: {status: done, evidence: ".github/workflows/release.yml triggered on v* tags"}
@@ -76,7 +76,7 @@ items:
   B02: {status: done, evidence: "lean/lean-toolchain, lean/lake-manifest.json, pyproject.toml, requirements.lock.txt"}
   B03: {status: done, evidence: "Deterministic vector PDFs (CreationDate=None) and exact integer/rational JSON outputs"}
   B04: {status: done, evidence: "CLAIMS.md tiered ledger"}
-  B05: {status: done, evidence: "tests/test_all.py covers every claim E1-E5 and T1-T4"}
+  B05: {status: done, evidence: "tests/test_all.py covers every claim E1-E7 and T1-T13"}
   B06: {status: done, evidence: "Impossibility theorems T1b/T1c plus negative tests in tests/test_all.py"}
   B07: {status: done, evidence: "Regression tests in tests/test_all.py and ERRATA.md"}
   B08: {status: done, evidence: "Exact JSON/axiom snapshots verified against live recomputation and MANIFEST.sha256"}
@@ -95,7 +95,7 @@ items:
   B21: {status: n/a, note: "Not a networked service"}
   B22: {status: done, evidence: "Zero-Mathlib Lean 4.35 formalization in lean/ verified by 5 distinct kernel implementations (6 runs)"}
   B23: {status: n/a, note: "Pure algebraic theorems proved in Lean 4; no concurrent protocol state machine for TLA+/Alloy"}
-  B24: {status: done, evidence: "All 22 headline theorems/ring-equivalence bridges + NonVacuity (24 decls across 14 modules) machine-checked in Lean 4.35"}
+  B24: {status: done, evidence: "All 48 headline theorems/ring-equivalence bridges + prove_all + NonVacuity (50 decls across 23 core modules + 28 Palomar Comparator theorems) machine-checked in Lean 4.35"}
   B25: {status: n/a, note: "No C/Rust systems implementation for CBMC/Kani bounded model checking"}
   B26: {status: n/a, note: "No runtime throughput/speedup claims"}
   B27: {status: n/a, note: "No runtime throughput/speedup claims"}

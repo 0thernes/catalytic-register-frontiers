@@ -30,10 +30,10 @@
 \newcommand{\pass}{\mathrm{pass}}
 \newcommand{\MC}{\mathrm{MC}_\wedge}
 
-\title[Finite Fields, Sub-0.70 Trotter Powering, and Quantum Unitaries]{%
-  Finite-Field Dichotomies, Sub-$0.70$ Four-Register Trotter Powering,\\
-  Matrix Lifts, and Quantum Catalytic Unitaries\\
-  in Passive Register Programs}
+\title[Char.-0/Finite-Field Dichotomies, Trotter Powering, and Non-Commuting Matrix Lifts]{%
+  Finite-Field \& Characteristic-$0$ Dichotomies, Uniform All-$t$ Separation,
+  Sub-$0.70$ Four-Register Trotter Powering, Non-Commuting Matrix Lifts,
+  and Quantum Catalytic Unitaries in Passive Register Programs}
 
 \author{Alexander S. Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
@@ -45,7 +45,7 @@ Palomar: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000004&v
 Apache-2.0 / CC-BY-4.0.
 Not peer reviewed; certified by 5 Lean~4.35 kernels (6 runs: \texttt{lean}, \texttt{leanchecker} [\texttt{--fresh}/\texttt{-paranoid}], \texttt{con-leche}, \texttt{con-ron}, \texttt{nanoda\_bin}).}
 
-\date{December 23, 2026 (v2.0.0)}
+\date{December 23, 2026 (v3.0.0)}
 
 \subjclass[2020]{68Q06, 68Q15, 11T06, 12E20, 81P68}
 \keywords{Catalytic computing, register programs, finite fields, Lucas's theorem, Trotter powering, matrix powering, quantum catalytic space, Lean~4 formal verification}
@@ -53,25 +53,26 @@ Not peer reviewed; certified by 5 Lean~4.35 kernels (6 runs: \texttt{lean}, \tex
 \begin{document}
 
 \begin{abstract}
-We establish nine families of machine-checked results extending Vinciguerra's operator framework for passive-output catalytic register programs (\href{https://arxiv.org/abs/2609.18692}{\texttt{arXiv:2609.18692}}, Sep.\ 2026), resolving our prior open extension-field and four-register frontiers while keeping Vinciguerra's Section~6 Question~1 ($D_{r,K}^{\pass}(4) > 2r - 1$) and characteristic-$0$ upper bounds explicitly open.
+We establish thirteen families of machine-checked results (\texttt{T1}--\texttt{T13}) extending Vinciguerra's operator framework for passive-output catalytic register programs (\href{https://arxiv.org/abs/2609.18692}{\texttt{arXiv:2609.18692}}, Sep.\ 2026), resolving our extension-field and four-register frontiers and partially resolving the all-$t$ char.-$0$ three-register frontier while leaving Vinciguerra \S6 Q1 ($D_{r,K}^{\pass}(4) > 2r - 1$) and char.-$0$ upper bounds open.
 \begin{enumerate}
-  \item \emph{Finite-field two-register dichotomies (Theorems~\ref{thm:T1} and~\ref{thm:T5}).}
-  Over any prime field $\F_p$ (formal-polynomial cleanliness), $f = \sum_{d \ge 0} \alpha_d x^d \in \RP_{\F_p}^{\pass}(2, t)$ iff $s_p(d) \le \min(p-1, t-1)$ for all $d \ge 2$ with $\alpha_d \neq 0$, where $s_p(d)$ is the base-$p$ digit sum.
-  Over \emph{arbitrary} finite fields $\F_q$ ($q = p^e$, Theorem~\ref{thm:T5}), $x^d \in \bigcup_t \RP_{\F_q}^{\pass}(2, t)$ iff no strict Lucas shadow $1 \le b < d$ with $\binom{d}{b} \not\equiv 0 \pmod{p}$ collides with $d \pmod{q-1}$, and any separating subgroup $H_m \le \F_q^\times$ collapses access cost to $t_{\min}(d) \le m + 1$ (e.g., $x^4 \in \RP_{\F_9}^{\pass}(2, 3)$).
+  \item \emph{Finite-field \& char.-$0$ two-register dichotomies (Theorems~\ref{thm:T1}, \ref{thm:T5}, \ref{thm:T10}).}
+  Over $\F_p$ (formal-polynomial cleanliness), $f = \sum \alpha_d x^d \in \RP_{\F_p}^{\pass}(2, t) \iff \forall d \ge 2,\, \alpha_d \neq 0 \Rightarrow s_p(d) \le \min(p-1, t-1)$.
+  Over arbitrary $\F_q$ ($q = p^e$), $x^d \in \bigcup_t \RP_{\F_q}^{\pass}(2, t)$ iff no strict Lucas shadow $1 \le b < d$ collides with $d \pmod{q-1}$, with separating subgroups $H_m \le \F_q^\times$ giving $t_{\min}(d) \le m + 1$.
+  Over every char.-$0$ field $K$ (incl.\ $\Q$), we formalize literal~\cite[Thm.~3.5]{Vinciguerra2026} and its $K$-algebra completeness via $K[[U]][[X]]$.
 
-  \item \emph{Positive-characteristic bilinear collapse and 3-access breakdown (Theorems~\ref{thm:T2} and~\ref{thm:T8}).}
-  Over any char.-$2$ ring, a strictly bilinear passive program computes $x^{2^k}$ in $k+1$ registers, $4k-2$ ops, and \emph{two} accesses ($\forall k \ge 1$).
-  In \emph{every} prime characteristic $p$, an explicit $8$-instruction $3$-register, \textbf{$3$-access} program cleanly computes $x^{p^a + p^b}$ for all $a, b \in \N$, showing $D_{3,\F_p}^{\pass}(3) = +\infty$ (refuting any char.-$p$ extension of~\cite[Cor.~3.3.1]{Vinciguerra2026}), alongside weight-$k$ hypercubes and a machine-checked non-commutative Ben-Or--Cleve~\cite{BenOrCleve1992} $3$-register product ($4^k$ ops).
+  \item \emph{Char.-$p$ bilinear collapse \& 3-access breakdown (Theorems~\ref{thm:T2}, \ref{thm:T8}).}
+  Over any char.-$2$ ring, bilinear passive programs compute $x^{2^k}$ in $k+1$ registers, $4k-2$ ops, and \emph{two} accesses.
+  In every prime char.\ $p$, an $8$-instruction $3$-register, \textbf{$3$-access} program yields $x^{p^a + p^b}$ ($D_{3,\F_p}^{\pass}(3) = +\infty$, showing~\cite[Cor.~3.3.1]{Vinciguerra2026} fails in char.\ $p$), alongside hypercubes and non-commutative Ben-Or--Cleve~\cite{BenOrCleve1992} $3$-register products ($4^k$ ops).
 
-  \item \emph{Three-register frontier, sub-$0.70$ four-register Trotter shatter, and Tier-1 matrix powering (Theorems~\ref{thm:T3}, \ref{thm:T6}, \ref{thm:T7}).}
-  Generalizing~\cite[Lemma~4.2]{Vinciguerra2026} to a uniform symmetric $1/m$-Trotter bounce loop yields:
-  (i)~a $4$-register, $6$-access program cleanly computing $x^{13}$ with denominator $D_{46} = 2^{20} \cdot 3^9 \cdot 5^{10}$ (bad primes strictly $\{2,3,5\}$, valid for char.\ $0$ and all $p \ge 7$), \emph{breaking the $0.70$ exponent barrier} at $\log_{13} 6 \approx \mathbf{0.69856} < 7/10 < \log_7 4 \approx 0.71241$ (unique integer minimizer of $\log_{3t-5} t$ for $t \ge 4$) and powering $x^N$ in $< 39 \cdot N^{\log_{13} 6}$ accesses on $5$ passive registers;
-  (ii)~pure quadratic-shear ($d=2$) $3$-register Trotter programs for $x^9, x^{13}, x^{17}$ ($t = 6, 8, 10$) eliminating all sporadic bad primes (strictly $\{2,3,5,7\}$) and collapsing $r = 3$ non-commutative matrix powering at exponent $\log_{13} 8 \approx 0.81071$ from $\Theta(m^{12})$ down to $3m^2 + \binom{m^2+1}{2} = O(m^4)$ scalar registers ($\Theta(m^8)$ collapse), plus full Tier-1 machine-checked matrix powering $A^N$ via~\cite[\S4.4]{Vinciguerra2026}.
+  \item \emph{Uniform all-$t$ separation, sub-$0.70$ Trotter shatter, barriers, \& non-commuting matrix powering (Theorems~\ref{thm:T3}, \ref{thm:T6}, \ref{thm:T7}, \ref{thm:T11}, \ref{thm:T12}, \ref{thm:T13}).}
+  Bombieri--Weyl harmonic apolarity yields $x^t \in \RP_K^{\pass}(3, t)$ for every char.-$0$ field $K$ and $t \ge 5$, proving $D_{3,K}^{\pass}(t) \ge t > t - 1 = D_{2,K}^{\pass}(t)$ for all $t \ge 4$.
+  A symmetric $1/m$-Trotter bounce gives $x^{13} \in \RP_R^{\pass}(4, 6)$ ($D_{46} = 2^{20}\cdot 3^9\cdot 5^{10}$), breaking $0.70$ at $\log_{13} 6 \approx \mathbf{0.69856} < \log_7 4 \approx 0.71241$ with $5$-register powering in $< 39 N^{\log_{13} 6}$ accesses; we also sharpen $4$-call $x^7$ to $\F_5/\F_7$ ($D = 486$), prove a universal simplex-centroid barrier $D \le (r-1)(t-1)$ ($t \le 12$ at $r = 4$), and classify all $r \ge 5, t \ge 6$ Trotter exponents (proving $r \in \{3, 4\}$ are unique improvers).
+  Quadratic-shear $r=3$ Trotter loops (bad primes $\{2,3,5,7\}$) and a general non-commutative Cook--Mertz identity drive a literal $4$-slot $O(m^4)$-scalar passive matrix machine computing $O \leftarrow O + A^N$ in $< \frac{104}{3} N^{\log_{13} 8}$ accesses for all $m, N \ge 1$ and \emph{arbitrary non-commuting} catalysts $(O, U, W, V)$.
 
-  \item \emph{Balanced bilinear products and quantum catalytic unitaries (Theorems~\ref{thm:T4} and~\ref{thm:T9}).}
-  Zero-workspace $x_0 \cdots x_{2^k - 1}$ uses $k+2$ registers and $(7d^2-4)/3$ distinct-index bilinear ops; syntactic reversibility lifts every clean program to an exact permutation unitary achieving exact phase kickback $\chi(f)$ with \emph{zero entanglement leakage} on arbitrary pure/mixed catalytic states~\cite{Buhrman2025QuantumCatalytic} and zero-ancilla level-$2^k$ diagonal Clifford-hierarchy gates $C^{2^k-1}Z$.
+  \item \emph{Balanced products \& quantum unitaries (Theorems~\ref{thm:T4}, \ref{thm:T9}).}
+  Zero-workspace $x_0 \cdots x_{2^k - 1}$ uses $k+2$ registers and $(7d^2-4)/3$ distinct bilinear ops; syntactic reversibility gives exact zero-entanglement quantum catalytic phase kickback~\cite{Buhrman2025QuantumCatalytic} and zero-ancilla $C^{2^k-1}Z$ gates.
 \end{enumerate}
-All $38$ exported theorems ($40$ audited declarations incl.\ master conjunction and $0 \neq 1$ non-vacuity witnesses, incl.\ non-commuting $M_2(\F_7)$) are formalized in $19$ zero-Mathlib Lean~4.35.0 \texttt{module} files ($14{,}160$ lines) plus $23$ standalone Palomar Comparator theorems ($369$-line zero-import \texttt{Palomar\allowbreak Challenge.\allowbreak lean}), using strictly standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and pass $5$ distinct kernels ($6$ runs: \texttt{lean}, \texttt{leanchecker} [\texttt{--fresh}, \texttt{-paranoid}], \texttt{con-leche}, \texttt{con-ron}, \texttt{nanoda\_bin}), paired with an $8/8$ LRAT-verified CaDiCaL~2.1.2 Boolean XAG audit~\cite{BoyarFind2018,Morse2026}.
+All $48$ exported theorems ($50$ audited declarations incl.\ $0 \neq 1$ non-vacuity) are formalized in $23$ zero-Mathlib Lean~4.35.0 files ($21{,}893$ lines) plus $28$ standalone Palomar Comparator theorems ($415$-line \texttt{Palomar\allowbreak Challenge.\allowbreak lean}), using strictly standard axioms, passing $5$ distinct kernels ($6$ runs: \texttt{lean}, \texttt{leanchecker} [\texttt{--fresh}/\texttt{-paranoid}], \texttt{con-leche}, \texttt{con-ron}, \texttt{nanoda\_bin}), paired with an $8/8$ LRAT-verified CaDiCaL~2.1.2 Boolean XAG audit~\cite{BoyarFind2018,Morse2026}.
 \end{abstract}
 
 \maketitle
@@ -96,7 +97,7 @@ Vinciguerra's operator proofs rely essentially on the formal exponential $\exp(x
   \item[(Q2)] \emph{Beyond four input accesses ($t \ge 5$):} Can $r = 3$ programs with $t \ge 5$ input accesses achieve a strictly smaller recursive powering exponent $\log_N t$ than the $4$-access base program $x^5 \in \RP_K^{\pass}(3, 4)$ ($\log_5 4 \approx 0.861353$)?
 \end{enumerate}
 
-In this paper (expanded in \texttt{v2.0.0} with five additional verified theorem families \texttt{T5}--\texttt{T9}) we answer (Q1) completely for $r = 2$ over \emph{all} finite fields $\F_{p^e}$ (Theorems~\ref{thm:T1} and~\ref{thm:T5}) and establish $D_{3,\F_p}^{\pass}(3) = +\infty$ across every prime characteristic $p$ (Theorem~\ref{thm:T8}), shatter the $r = 4$ barrier $\log_7 4 \approx 0.71241$ down to $\log_{13} 6 \approx 0.69856 < 0.70$ via a uniform $1/m$-Trotter bounce loop (Theorem~\ref{thm:T6}), collapse $r = 3$ non-commutative matrix powering from $\Theta(m^{12})$ to $O(m^4)$ scalar registers while promoting matrix powering to Tier-1 (Theorem~\ref{thm:T7}), formalize balanced zero-workspace bilinear products and non-commutative Ben-Or--Cleve $3$-register programs (Theorems~\ref{thm:T4} and~\ref{thm:T8}), bridge clean catalytic programs directly to quantum catalytic phase kickback and diagonal Clifford-hierarchy gates~\cite{Buhrman2025QuantumCatalytic} (Theorem~\ref{thm:T9}), and contrast catalytic cancellation with Boolean XAG complexity~\cite{BoyarFind2018,Morse2026}.
+In this paper (expanded in \texttt{v2.0.0} with \texttt{T5}--\texttt{T9} and in \texttt{v3.0.0} with \texttt{T10}--\texttt{T13}) we answer (Q1) completely for $r = 2$ over \emph{all} finite fields $\F_{p^e}$ (Theorems~\ref{thm:T1} and~\ref{thm:T5}), formalize the exact characteristic-$0$ two-register dichotomy and $K$-algebra completeness (Theorem~\ref{thm:T10}), establish $D_{3,\F_p}^{\pass}(3) = +\infty$ across every prime characteristic $p$ (Theorem~\ref{thm:T8}) alongside a uniform infinite all-$t$ three-register separation $x^t \in \RP_K^{\pass}(3, t)$ over every characteristic-$0$ field $K$ (Theorem~\ref{thm:T11}), shatter the $r = 4$ barrier $\log_7 4 \approx 0.71241$ down to $\log_{13} 6 \approx 0.69856 < 0.70$ via a uniform $1/m$-Trotter bounce loop (Theorem~\ref{thm:T6}) while sharpening $r = 4$ to $\F_5/\F_7$ and classifying Trotter optimality for all $r \ge 5$ (Theorem~\ref{thm:T12}), collapse $r = 3$ non-commutative matrix powering from $\Theta(m^{12})$ to $O(m^4)$ scalar registers and remove the commuting-catalyst restriction completely for arbitrary non-commuting catalytic matrices $(O, U, W)$ and $V$ (Theorems~\ref{thm:T7} and~\ref{thm:T13}), formalize balanced zero-workspace bilinear products and non-commutative Ben-Or--Cleve $3$-register programs (Theorems~\ref{thm:T4} and~\ref{thm:T8}), bridge clean catalytic programs directly to quantum catalytic phase kickback and diagonal Clifford-hierarchy gates~\cite{Buhrman2025QuantumCatalytic} (Theorem~\ref{thm:T9}), and contrast catalytic cancellation with Boolean XAG complexity~\cite{BoyarFind2018,Morse2026}.
 
 \subsection{Summary of Main Theorems}
 
@@ -171,10 +172,10 @@ To enforce transparent verification boundaries, every claim in this manuscript b
 \toprule
 \textbf{Tier} & \textbf{Scope} & \textbf{Certification Mechanism} \\
 \midrule
-Tier-1 & Theorems~\ref{thm:T1}--\ref{thm:T9} ($38$ Lean theorems: \texttt{T1}--\texttt{T1esc}, \texttt{T2}, \texttt{T2b}, \texttt{T3a}--\texttt{T3i}, \texttt{T4}, \texttt{T5a}--\texttt{T5c}, \texttt{T6a}--\texttt{T6d}, \texttt{T7a}--\texttt{T7c} [matrix powering upgraded from Tier-3], \texttt{T8a}--\texttt{T8c}, \texttt{T9a}--\texttt{T9c}) & Zero-Mathlib Lean~4.35.0; 5 kernels / 6 runs (Table~\ref{tab:kernels}) \\
-Tier-2 & $\F_4/\F_8/\F_9/\F_{16}$ RREF checks, $r=4$ ($t=6,8$) \& $r=3$ Trotter loops, $M_2(\F_{17})$ / $M_2(\Z)$ replays, quantum statevector/density checks, Boyar--Find SAT ($8/8$ LRAT) & Exact $\F_q/\Q/\Z$ arithmetic (\texttt{exp1}--\texttt{exp5}) \& CaDiCaL~2.1.2 \\
+Tier-1 & Theorems~\ref{thm:T1}--\ref{thm:T13} ($48$ Lean theorems: \texttt{T1}--\texttt{T1esc}, \texttt{T2}, \texttt{T2b}, \texttt{T3a}--\texttt{T3i}, \texttt{T4}, \texttt{T5a}--\texttt{T5c}, \texttt{T6a}--\texttt{T6d}, \texttt{T7a}--\texttt{T7c}, \texttt{T8a}--\texttt{T8c}, \texttt{T9a}--\texttt{T9c}, \texttt{T10a}--\texttt{T10c}, \texttt{T11a}--\texttt{T11b}, \texttt{T12a}--\texttt{T12c}, \texttt{T13a}--\texttt{T13b}) & Zero-Mathlib Lean~4.35.0; 5 kernels / 6 runs (Table~\ref{tab:kernels}) \\
+Tier-2 & $\F_4/\F_8/\F_9/\F_{16}$ RREF checks, $\Q[x,u,v]$ uniform \texttt{T11} \& $\F_5/\F_7$ \texttt{T12a} replays, $r=4$ ($t=6,8$) \& $r=3$ Trotter loops, $M_2(\F_{17})$ non-commuting 4-slot \texttt{T13b} / $M_2(\Z)$ replays, quantum statevector/density checks, Boyar--Find SAT ($8/8$ LRAT) & Exact $\F_q/\Q/\Z$ arithmetic (\texttt{exp1}--\texttt{exp6}) \& CaDiCaL~2.1.2 \\
 Tier-3 & Bit-space streaming accounting of Cor.~\ref{cor:streaming} & Paper proof via~\cite[Cor.~5.1.1]{Vinciguerra2026} \\
-Tier-4 & General $D_{3,\Q}^{\pass}(t)=2t-3$ / upper bounds, Vinciguerra \S6 Q1 ($D_{r,K}^{\pass}(4) > 2r-1$), Boyar--Find & Explicitly open (Section~\ref{sec:open}) \\
+Tier-4 & Uniform slope-$2+$ $D_{r,\Q}^{\pass}(2m)\ge (r-1)(2m-2)+1$ / char.-$0$ upper bounds, Vinciguerra \S6 Q1 ($D_{r,K}^{\pass}(4) > 2r-1$), Boyar--Find & Explicitly open (Section~\ref{sec:open}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -723,6 +724,119 @@ Because every instruction in our passive and balanced register models is an addi
 \end{enumerate}
 \end{theorem}
 
+\section{Characteristic-0 Dichotomy, Uniform Infinite Separation, Barriers, and Non-Commuting Matrix Powering (\texttt{T10}--\texttt{T13})}
+\label{sec:v3frontiers}
+
+Release \texttt{v3.0.0} adds four zero-Mathlib Lean~4.35.0 theorem families closing four structural boundaries left open by \texttt{v2.0.0}: (i)~formalizing Vinciguerra's characteristic-$0$ Theorem~3.5 literally over arbitrary characteristic-$0$ fields and $K$-algebras; (ii)~moving from finite $t$-by-$t$ $r=3$ instances to a \emph{uniform infinite} all-$t$ family separating $r=3$ from $r=2$ for every $t \ge 4$; (iii)~sharpening the $r=4$ prime-characteristic threshold down to $\F_5/\F_7$ while proving universal weighted-homogeneous and Trotter-bounce optimality barriers across all $r \ge 5$; and (iv)~eliminating \texttt{T7c}'s commuting-catalyst subalgebra restriction by building a literal $4$-slot passive matrix machine with \emph{arbitrary non-commuting} catalytic registers.
+
+\subsection{Theorem~\ref{thm:T10}: Exact Characteristic-0 Two-Register Dichotomy and \texorpdfstring{$K$}{K}-Algebra Completeness}
+\label{sec:T10}
+
+\begin{theorem}[Characteristic-0 Two-Register Dichotomy; Lean \texttt{T10a}--\texttt{T10c}]
+\label{thm:T10}
+Over fields \texttt{FieldK K} and characteristic-$0$ fields \texttt{Char0\allowbreak Field K} ($\forall n \ge 1,\; \mathrm{natCast}\,n \neq 0$, instantiated by \texttt{RatQ} $= \Q$), consider passive $2$-register programs \texttt{Pass2K\allowbreak Instr K}.
+\begin{enumerate}
+  \item \emph{Exact characteristic-$0$ dichotomy (\texttt{T10a}, literal~\cite[Theorem~3.5]{Vinciguerra2026}):} For every \texttt{Char0Field K}, every budget $t \ge 1$, and every univariate polynomial $f(x) = \sum_{d \ge 0} \alpha_d x^d \in K[x]$,
+  \[
+    f \in \RP_K^{\pass}(2, t) \quad\Longleftrightarrow\quad \forall\, d \ge 2 \text{ with } \alpha_d \neq 0,\quad d \le t - 1.
+  \]
+  \item \emph{Bi-directional $K$-algebra completeness via $K[[U]][[X]]$ (\texttt{T10b}):} For every commutative ring $K$, symbolic cleanliness \texttt{CleanlyComputes2K K prog f} holds if and only if literal $K$-algebra execution \texttt{Pass2KProg.execAlg} cleanly computes $f$ over \emph{every} commutative $K$-algebra $(R, \varphi)$.
+  \item \emph{Direct literal-$K$-algebra Theorem~3.5 (\texttt{T10c}):} Combining (1)--(2) states Vinciguerra's Theorem~3.5 directly on literal $K$-algebra execution with zero symbolic intermediates.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Necessity mirrors Step~3 of Theorem~\ref{thm:T1} without Frobenius collapse: if $d \ge t \ge 1$, the closed-walk shift list $A$ of length $|A| \le t \le d$ yields the monic degree-$d$ annihilator $Q(z) = z^{d - |A|} \prod_{a \in A}(z - a) \in K[z]$; because $\binom{d}{j} \neq 0$ in \texttt{Char0Field K} for all $0 \le j \le d$, cleanliness forces $\sum_\ell h_\ell a_\ell^j = 0$ for all $j < d$ and hence $\alpha_d = \sum_\ell h_\ell Q(a_\ell) = 0$.
+Sufficiency uses forward finite differences $(\Delta^d g)(0) / d!$ ($d! \neq 0$ in $K$) across shifts $0, 1, \dots, t - 1$.
+Bi-directional completeness evaluates inside the zero-Mathlib bivariate formal power series algebra \texttt{FPS (FPS K)} at $(o, u, x) = (0, U, X)$.
+Full proofs are machine-checked in \texttt{Char0\allowbreak Two\allowbreak Register.\allowbreak lean} and replayed over $\Q[u, x]$ in \texttt{exp6\_\allowbreak v3\_\allowbreak frontiers.\allowbreak py}.
+\end{proof}
+
+\subsection{Theorem~\ref{thm:T11}: Uniform Infinite All-\texorpdfstring{$t$}{t} Three-Register Separation (Partially Resolving \texttt{O1})}
+\label{sec:T11}
+
+All prior $3$-register constructions (\cite[Thm.~2.3]{Vinciguerra2026} at $t = 4$; Theorems~\ref{thm:T3} and~\ref{thm:T7} at $t \in \{5, \dots, 10\}$) checked fixed finite budgets $t$ individually.
+Using exact Bombieri--Weyl harmonic-number apolarity, we prove a \emph{uniform infinite} separation valid for \emph{every} $t \ge 4$ to infinity.
+
+\begin{theorem}[Uniform Infinite All-$t$ Three-Register Separation; Lean \texttt{T11a}--\texttt{T11b}]
+\label{thm:T11}
+Let $K$ be any characteristic-$0$ field (\texttt{Char0Field K}).
+\begin{enumerate}
+  \item \emph{Uniform infinite family (\texttt{T11a}):} For \emph{every} integer $t \ge 5$, the explicit constructive $3$-register passive program \texttt{uniformProg3 K t} (with shifts $0, 1, \dots, t - 1$, four localized quadratic shears $v \leftarrow v + \lambda_k u^2$ for $\lambda = (1, -3, 3, -1)$ at $k \in \{0, 1, 2, 3\}$, and Lagrange-residual output weights) uses \textbf{exactly $t$ input accesses} and cleanly outputs $(O + x^t, u, v)$ for all $x, o, u, v \in K$.
+  \item \emph{All-$t$ strict separation $r = 3$ vs.\ $r = 2$ (\texttt{T11b}):} Combining \texttt{T11a} ($t \ge 5$) with pure-integer \texttt{prog4\_x5} ($D = 54 = 2 \cdot 3^3$, $t = 4 \to x^5$) and Theorem~\ref{thm:T10}(1) establishes unconditionally for \emph{every} $t \ge 4$:
+  \[
+    D_{3,K}^{\pass}(t) \;\ge\; t \;>\; t - 1 \;=\; D_{2,K}^{\pass}(t).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The localized quadratic shear tuple $\lambda = (1, -3, 3, -1)$ satisfies $\sum_{k=0}^3 \lambda_k (u + kx)^2 = 0$, closing the $v$-register identically for every $t \ge 5$ with $v_k = v$ for all $k \ge 4$ and $v_1 = v + u^2$, $v_2 = v - 2u^2 - 6ux - 3x^2$, $v_3 = v + u^2 + 6ux + 9x^2$.
+Choosing $v$-weights $\mu_k = (-1)^k \binom{t-1}{k}$ annihilates $v$ against all $u^{t-2}$ shifts ($\sum_{k=0}^{t-1} \mu_k (u + kx)^{t-2} = 0$), leaving a degree-$t$ homogeneous residual $R_t(u, x)$ whose pairing against the falling factorial $P_t(z) = \prod_{m=0}^{t-1}(z - m)$ evaluates in closed form via harmonic numbers $H_{t-3} = \sum_{j=1}^{t-3} \frac{1}{j}$ to
+\[
+  C_t \;=\; \frac{2\,(-1)^{t-1}\,(t-2)!}{t}\left(\frac{5}{2} - 2 H_{t-3} - \frac{1}{t - 2}\right).
+\]
+For every $t \ge 5$, $H_{t-3} \ge 1 + \frac{1}{2} = \frac{3}{2}$, so $\frac{5}{2} - 2 H_{t-3} - \frac{1}{t-2} \le -\frac{1}{2} - \frac{1}{t-2} < 0$; hence $C_t \neq 0$ in \emph{every} characteristic-$0$ field $K$.
+Lagrange interpolation cancels all $u^{t-r} x^r$ ($r < t$) using $u^t$ terms at the $t$ shifts, and rescaling by $C_t^{-1}$ isolates $x^t$ cleanly.
+Machine-checked in \texttt{Uniform\allowbreak Three\allowbreak Register.\allowbreak lean} and replayed symbolically over $\Q[x, u, v]$ for $t = 5, \dots, 12$ in \texttt{exp6\_\allowbreak v3\_\allowbreak frontiers.\allowbreak py}.
+\end{proof}
+
+\subsection{Theorem~\ref{thm:T12}: Four-Register \texorpdfstring{$\F_5/\F_7$}{F5/F7} Sharpening, Simplex-Centroid Barrier, and All-\texorpdfstring{$r \ge 5$}{r >= 5} Trotter Optimality}
+\label{sec:T12}
+
+\begin{theorem}[Four-Register Sharpening, Weighted-Homogeneous Barrier, and Complete Trotter Classification; Lean \texttt{T12a}--\texttt{T12c}]
+\label{thm:T12}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Sharpened $4$-register $4$-call $x^7$ valid over $\F_5$ and $\F_7$ (\texttt{T12a}):}
+  An explicit pure-integer antisymmetric Tschirnhaus program \texttt{prog4\_r4\_x7} on $(O, u, v, w)$ ($4$ accesses, $26$ output terms) cleanly computes $O \leftarrow O + 486\, x^7$ over every commutative ring, with $486 = 2 \cdot 3^5$ (bad primes strictly $\{2, 3\}$).
+  Hence $x^7 \in \RP_R^{\pass}(4, 4)$ holds over $\Q$, $\F_5$, and $\F_7$, sharpening Vinciguerra~\cite[Thm.~2.3]{Vinciguerra2026} ($p > 7$) and Theorem~\ref{thm:T6}(2) ($p \ge 7$).
+  \item \emph{Universal simplex-centroid weighted-homogeneous barrier and $r = 4$ finite-window localization (\texttt{T12b}, zero \texttt{Classical.choice}):}
+  Let $W(\mathbf{d}; D)$ be the weighted partition count of degree-$D$ monomials in $(u, v_1, \dots, v_m)$ with weights $(1, d_1, \dots, d_m)$ ($d_i > 0$, $r = m + 2$), and $T(\mathbf{d}; D) = \sum_{k=0}^D W(\mathbf{d}; k)$ the total degree-$\le D$ target constraint count.
+  By a discrete simplex-centroid inequality $(D + m + 1) W(\mathbf{d}; D) \le (m + 1) T(\mathbf{d}; D)$, any $t$-access weighted-homogeneous ansatz with $T(\mathbf{d}; D) \le t\, W(\mathbf{d}; D)$ satisfies
+  \[
+    D \;\le\; (r - 1)(t - 1).
+  \]
+  At $r = 4$ ($\mathbf{d} = [d_1, d_2]$), for \emph{every} $t \ge 13$ this forces $D \le 3t - 3$ and $D^5 < t^7$ while $4^7 < 7^5$, i.e., $\log_D t > \frac{5}{7} > \log_7 4$: no weighted-homogeneous $r = 4$ ansatz can beat $\log_7 4$ for any $t \ge 13$, confining all such improvements to the finite window $t \le 12$.
+  \item \emph{Complete pure-$\N$ Trotter-bounce optimality classification for all $r \ge 5, t \ge 6$ (\texttt{T12c}):}
+  For \emph{every} register count $r \ge 5$ and \emph{every} access budget $t \ge 6$, there exist integers $p, q > 0$ with $4^p < t^q$ and $\bigl((r - 1)t - (2r - 3)\bigr)^q < (2r - 1)^p$, proving
+  \[
+    \log_{(r - 1)t - (2r - 3)} t \;>\; \log_{2r - 1} 4 \qquad (\forall\, r \ge 5,\; \forall\, t \ge 6).
+  \]
+  Combined with \texttt{T3f} ($r = 3 \to t = 8$) and \texttt{T6c} ($r = 4 \to t = 6$), this establishes that \textbf{$r \in \{3, 4\}$ are the unique register counts} where the multi-step Trotter bounce curve $D(r, t) = (r - 1)t - (2r - 3)$ strictly improves upon Vinciguerra's $4$-access exponent $\log_{2r-1} 4$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem~\ref{thm:T13}: True Non-Commuting-Catalyst \texorpdfstring{$O(m^4)$}{O(m4)}-Scalar Matrix Powering \texorpdfstring{$A^N$}{AN}}
+\label{sec:T13}
+
+In \texttt{v2.0.0}, Theorem~\ref{thm:T7}(3) (\texttt{T7c}) lifted all-$N$ matrix powering $A^N$ into the commutative subalgebra $R[A] \subseteq M_m(R)$ (\texttt{SubalgGen A}), requiring the initial catalytic matrices to commute with $A$.
+We now eliminate that commuting-catalyst restriction completely.
+
+\begin{theorem}[Non-Commutative Cook--Mertz Identity and True Non-Commuting-Catalyst Matrix Powering; Lean \texttt{T13a}--\texttt{T13b}]
+\label{thm:T13}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Non-commutative Cook--Mertz finite-difference identity (\texttt{T13a}, zero \texttt{Classical.\allowbreak choice}):}
+  Let $M$ be \emph{any} associative unital non-commutative ring (\texttt{NCRing M}), let $y_1, \dots, y_k \in M$ commute pairwise ($y_i y_j = y_j y_i$), and let $u \in M$ be \textbf{completely arbitrary} (need not commute with any $y_i$).
+  Then $\Delta_{y_1} \cdots \Delta_{y_k}(z \mapsto z^d)(u) = 0$ for every $0 \le d < k$ and equals $k!\, y_1 \cdots y_k$ for $d = k$.
+  \item \emph{True non-commuting-catalyst $O(m^4)$-scalar passive matrix machine (\texttt{T13b}):}
+  Let $m \ge 1$, $N \ge 1$, $\ell := \lfloor \log_{13} N \rfloor$, and let $R$ be any commutative ring in which $D_{8,\mathrm{trot}} = 2^{23} \cdot 3^8 \cdot 5^8 \cdot 7^7$, $13!$, and $(\ell + 1)!$ are invertible (in particular char.\ $0$, or any prime $p > \max(13, \ell + 1)$).
+  Then there exists an explicit literal $4$-slot passive matrix program \texttt{MatPass4Prog} acting on $(O, U, W, V)$ --- three $m \times m$ matrix slots $(O, U, W)$ plus one symmetric quadratic vector $V \in \mathrm{Sym}^2(R^{m^2})$ of dimension $\binom{m^2 + 1}{2}$, totaling $3m^2 + \binom{m^2 + 1}{2} = O(m^4)$ scalar registers, with $O$ strictly passive --- using strictly fewer than $\frac{104}{3} \cdot 8^\ell \le \frac{104}{3} \cdot N^{\log_{13} 8} = O(N^{0.81072})$ matrix input accesses and cleanly computing
+  \[
+    (O, U, W, V) \;\longmapsto\; (O + A^N,\; U,\; W,\; V)
+  \]
+  for \emph{every} $A \in M_m(R)$ and \textbf{every arbitrary non-commuting catalytic tuple} $(O, U, W) \in M_m(R)^3$ and $V \in \mathrm{Sym}^2(R^{m^2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For (1), non-commutative monomial expansion shows $\Delta_{y_1} \cdots \Delta_{y_k}(z^d)(u)$ equals the sum of all degree-$d$ non-commutative words over $\{u, y_1, \dots, y_k\}$ containing every $y_i$ at least once: empty when $d < k$, and when $d = k$ consisting solely of the $k!$ permutations of $y_1, \dots, y_k$, each equal to $y_1 \cdots y_k$ because $y_i$ commute pairwise (never invoking $u y_i = y_i u$!).
+For (2), every recursive base-$13$ block \texttt{mat\allowbreak Pow13\allowbreak Block} lifts \texttt{prog3r\_\allowbreak 8call\_\allowbreak x13\_\allowbreak trotter} via $\mu_{13}$ cleanly on $(U, W, V)$ (storing the $d=2$ shear in the $\binom{m^2+1}{2}$-entry vector $V$ and applying $\mu_{13}$ to the weighted-homogeneous output polynomials), non-passive composition iterates $B \mapsto B^{13}$ without touching $O$, $2$-slot non-commutative forward differences compute each digit power $A^{b_i 13^i}$ cleanly into $U$, and the outer $(\ell + 1)$-fold non-commutative Cook--Mertz accumulation via (1) adds $\prod_{i=0}^\ell A^{b_i 13^i} = A^N$ into passive $O$ while restoring $(U, W, V)$ identically.
+Machine-checked in \texttt{True\allowbreak Noncomm\allowbreak Matrix\allowbreak Lift.\allowbreak lean} and replayed end-to-end over $M_2(\F_{17})$ ($22$ scalar registers, pairwise non-commuting $(A, O, U, W)$ and nonzero $V$) in \texttt{exp6\_\allowbreak v3\_\allowbreak frontiers.\allowbreak py}.
+\end{proof}
+\FloatBarrier
+
 \section{Empirical Companion: Nonlinear Cancellation in Boolean XAGs vs.\ Catalytic Programs}
 \label{sec:companion}
 
@@ -740,13 +854,13 @@ This sharp empirical contrast highlights a structural asymmetry: whereas Boolean
 \section{Lean~4.35.0 Formalization, Statement Fidelity, and Open Problems}
 \label{sec:lean}
 
-Every Tier-1 theorem (\texttt{T1}--\texttt{T9}: $38$ exported theorems plus master conjunction and non-vacuity = $40$ audited declarations) is formalized from first principles in zero-Mathlib Lean~4.35.0 (\texttt{lean/\allowbreak Catalytic/\allowbreak *.lean}, \texttt{Challenge.\allowbreak lean}, \texttt{Solution.\allowbreak lean}) using \texttt{module} files and strict core linters (\texttt{autoImplicit=\allowbreak false}, \texttt{linter.\allowbreak unused\allowbreak Variables=\allowbreak true}, \texttt{linter.\allowbreak deprecated=\allowbreak true}) across $19$ core files ($14{,}160$ lines; max \texttt{Pass2\allowbreak Soundness.\allowbreak lean}, $1{,}511$ lines) plus standalone Palomar files \texttt{Palomar\allowbreak Challenge.\allowbreak lean} ($369$ lines, $23$ standalone Comparator theorems) and \texttt{Palomar\allowbreak Solution.\allowbreak lean} ($1{,}068$ lines; $21$ files / $15{,}597$ lines total).
-To rule out vacuous hypotheses, \texttt{Non\allowbreak Vacuity.\allowbreak lean} exhibits concrete $0 \neq 1$ witnesses (\texttt{ModP 2/5/7/11/13/17}, $\mathrm{Fin}\,3 \to \texttt{ModP 13}$, \texttt{GF4}, \texttt{GF9}, bivariate \texttt{FPS} over \texttt{ModP 5}/\texttt{GF4}, \texttt{Int}, a concrete non-commuting pair $A B \neq B A$ in $M_2(\F_7)$, and \texttt{pauliZChar}) for every hypothesis bundle of Theorems~\ref{thm:T1}--\ref{thm:T9}.
-A repository scan confirms $0$ occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_\allowbreak decide}, \texttt{implemented\_\allowbreak by}, \texttt{unsafe}, custom \texttt{axiom}, or \texttt{@[extern]} across all $20$ proof and solution modules (Tables~\ref{tab:kernels}--\ref{tab:fidelity}).
+Every Tier-1 theorem (\texttt{T1}--\texttt{T13}: $48$ exported theorems plus master conjunction and non-vacuity = $50$ audited declarations) is formalized from first principles in zero-Mathlib Lean~4.35.0 (\texttt{lean/\allowbreak Catalytic/\allowbreak *.lean}, \texttt{Challenge.\allowbreak lean}, \texttt{Solution.\allowbreak lean}) using \texttt{module} files and strict core linters (\texttt{autoImplicit=\allowbreak false}, \texttt{linter.\allowbreak unused\allowbreak Variables=\allowbreak true}, \texttt{linter.\allowbreak deprecated=\allowbreak true}) across $23$ core files ($21{,}893$ lines; max \texttt{True\allowbreak Noncomm\allowbreak Matrix\allowbreak Lift.\allowbreak lean}, $2{,}363$ lines) plus standalone Palomar files \texttt{Palomar\allowbreak Challenge.\allowbreak lean} ($415$ lines, $28$ standalone Comparator theorems) and \texttt{Palomar\allowbreak Solution.\allowbreak lean} ($1{,}311$ lines; $25$ files / $23{,}619$ lines total).
+To rule out vacuous hypotheses, \texttt{Non\allowbreak Vacuity.\allowbreak lean} exhibits concrete $0 \neq 1$ witnesses (\texttt{RatQ} $= \Q$, \texttt{ModP 2/5/7/11/13/17}, $\mathrm{Fin}\,3 \to \texttt{ModP 13}$, \texttt{GF4}, \texttt{GF9}, bivariate \texttt{FPS} over \texttt{ModP 5}/\texttt{GF4}, \texttt{Int}, concrete non-commuting pairs $A B \neq B A$ in $M_2(\F_7)$ and $A U \neq U A$ in $M_2(\F_{17})$, and \texttt{pauliZChar}) for every hypothesis bundle of Theorems~\ref{thm:T1}--\ref{thm:T13}.
+A repository scan confirms $0$ occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_\allowbreak decide}, \texttt{implemented\_\allowbreak by}, \texttt{unsafe}, custom \texttt{axiom}, or \texttt{@[extern]} across all $24$ proof and solution modules (Tables~\ref{tab:kernels}--\ref{tab:fidelity}).
 
 \begin{table}[ht]
 \centering
-\caption{Multi-kernel verification audit of the $40$ exported Lean~4.35.0 declarations ($5$ distinct kernel implementations across $6$ locally reproducible runs).}
+\caption{Multi-kernel verification audit of the $50$ exported Lean~4.35.0 declarations ($5$ distinct kernel implementations across $6$ locally reproducible runs).}
 \label{tab:kernels}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -754,12 +868,12 @@ A repository scan confirms $0$ occurrences of \texttt{sorry}, \texttt{admit}, \t
 \toprule
 \textbf{\#} & \textbf{Kernel / Tool} & \textbf{Implementation} & \textbf{Verified Result} \\
 \midrule
-1 & \texttt{lean v4.35.0} + \texttt{VerifyAxioms} & C++ ref.\ kernel & 24/24 jobs, 0 warns; 40/40 std.\ 3 axioms only \\
+1 & \texttt{lean v4.35.0} + \texttt{VerifyAxioms} & C++ ref.\ kernel & 28/28 jobs, 0 warns; 50/50 std.\ 3 axioms only \\
 2 & \texttt{leanchecker} & C++ \texttt{.olean} replayer & Exit 0 on \texttt{Solution} \& \texttt{PalomarSolution} \\
 3 & \texttt{leanchecker-paranoid} & C++ paranoid (\#2) & Exit 0 on \texttt{Solution} \& \texttt{PalomarSolution} \\
-4 & \texttt{con-leche --verified} & Verified Lean kernel & Accepted 4,829 (\texttt{Solution}) / 3,779 (\texttt{Palomar}) \\
-5 & \texttt{con-ron --verified} & Verified Rust kernel & Accepted 4,829 (\texttt{Solution}) / 3,779 (\texttt{Palomar}) \\
-6 & \texttt{nanoda\_bin 0.4.19} & Independent Rust & 5,193 / 4,131 decls, 0 errors, std.\ 3 axioms \\
+4 & \texttt{con-leche --verified} & Verified Lean kernel & Accepted 6,171 (\texttt{Solution}) / 4,594 (\texttt{Palomar}) \\
+5 & \texttt{con-ron --verified} & Verified Rust kernel & Accepted 6,171 (\texttt{Solution}) / 4,594 (\texttt{Palomar}) \\
+6 & \texttt{nanoda\_bin 0.4.19} & Independent Rust & 6,580 / 4,969 decls, 0 errors, std.\ 3 axioms \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -783,6 +897,10 @@ A repository scan confirms $0$ occurrences of \texttt{sorry}, \texttt{admit}, \t
 \texttt{T7} & \texttt{RAlg}, \texttt{Mat}, \texttt{MvFPS}, \texttt{symLift}, \texttt{SubalgGen} (\texttt{T7a}--\texttt{T7c}) & Vinciguerra~\cite{Vinciguerra2026}, \S4.4, Eq.~(20), Thm.~5.2 & \texttt{ModP 17} ($13!^{-1}, D_{8t}^{-1}, D_{46}^{-1}$); $A B \neq B A$ in $M_2(\F_7)$ \\
 \texttt{T8} & \texttt{Pass3CharPInstr}, \texttt{HypercubeInstr}, \texttt{NCRing}, \texttt{BOC3Op} (\texttt{T8a}--\texttt{T8c}) & Vinciguerra~\cite{Vinciguerra2026}, Cor.~3.3.1; Ben-Or--Cleve~\cite{BenOrCleve1992} & \texttt{F2} ($0 \neq 1$), non-commuting $M_2(\F_7)$ \\
 \texttt{T9} & \texttt{AddChar}, \texttt{applyPermUnitary}, \texttt{applyPermDensity} (\texttt{T9a}--\texttt{T9c}) & Quantum catalytic space~\cite{Buhrman2025QuantumCatalytic}; Clifford hierarchy & \texttt{pauliZChar} ($\chi(0) = 1 \neq -1 = \chi(1)$) \\
+\texttt{T10} & \texttt{FieldK}, \texttt{Char0Field}, \texttt{RatQ}, \texttt{InRPPass2K}, \texttt{Pass2KProg.execAlg} (\texttt{T10a}--\texttt{T10c}) & Vinciguerra~\cite{Vinciguerra2026}, Def.~2.2, literal Thm.~3.5 (char.\ $0$) & \texttt{RatQ} ($0 \neq 1$, $x^4 \in \RP(2, 5)$, $x^5 \notin \RP(2, 5)$) \\
+\texttt{T11} & \texttt{uniformProg3}, \texttt{prog4\_x5} (\texttt{T11a}--\texttt{T11b}) & Uniform all-$t$ char.-$0$ $r=3$ vs.\ $r=2$ separation (partially resolves \texttt{O1}) & \texttt{uniformProg3 RatQ 5} ($5$ accesses) \\
+\texttt{T12} & \texttt{Pass4SharpInstrR}, \texttt{prog4\_r4\_x7}, \texttt{wPart}, \texttt{wPartTarget} (\texttt{T12a}--\texttt{T12c}) & Vinciguerra~\cite{Vinciguerra2026}, Thm.~2.3 ($\F_5/\F_7$); simplex barrier; Trotter $r \ge 5$ & \texttt{ModP 5, 7} ($486^{-1}$); \texttt{wPartTarget [2,3] 13} \\
+\texttt{T13} & \texttt{multiDiffNC}, \texttt{Sym2Vec}, \texttt{MatPass4Instr} (\texttt{T13a}--\texttt{T13b}) & Non-comm.\ Cook--Mertz + literal $4$-slot $O(m^4)$ matrix powering $A^N$ & \texttt{ModP 17} ($D_8^{-1}, 13!^{-1}, 2!^{-1}$); $A U \neq U A$ in $M_2(\F_{17})$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -791,7 +909,7 @@ A repository scan confirms $0$ occurrences of \texttt{sorry}, \texttt{admit}, \t
 \subsection{Limitations, Threats to Validity, and Open Problems}
 \label{sec:open}
 
-We highlight four threats to validity and four unresolved Tier-4 frontiers (noting that our \texttt{v1.1.0} open problems on breaking $\log_7 4$ at $r = 4$ and characterizing all $\F_{p^e}$ are now closed by Theorems~\ref{thm:T6} and~\ref{thm:T5}, and paper-level matrix powering is now Tier-1 via Theorem~\ref{thm:T7}):
+We highlight four threats to validity and four unresolved Tier-4 frontiers (noting that our \texttt{v1.1.0} open problems on breaking $\log_7 4$ at $r = 4$ and characterizing all $\F_{p^e}$ are closed by Theorems~\ref{thm:T6} and~\ref{thm:T5}, \texttt{O1} is partially resolved for all $t \ge 4$ by Theorem~\ref{thm:T11}, and \texttt{T7c}'s commuting-catalyst restriction is removed by Theorem~\ref{thm:T13}):
 \begin{itemize}
   \item \emph{Formal vs.\ functional model:} Definition~\ref{def:rp} uses formal-polynomial cleanliness ($\F_q$ constants), proved by \texttt{T1s}/\texttt{T1sc} equivalent ($\Leftrightarrow$) to universal char.-$p$ ring execution, yet stronger than pointwise Def.~2.2 on $\F_q$ ($x^q = x$).
   \item \emph{Small-prime denominators (\texttt{T6b}, \texttt{T7a}):} While \texttt{T6b} and \texttt{T7a} eliminate all sporadic bad primes from \texttt{v1.1.0}, they still exclude $\{2, 3, 5\}$ (resp.\ $\{2, 3, 5, 7\}$); all hold unconditionally in char.~$0$ and every prime $p \ge 7$ (resp.\ $p \ge 11$).
@@ -799,7 +917,8 @@ We highlight four threats to validity and four unresolved Tier-4 frontiers (noti
   \item \emph{Zero-dependency linters \& Windows \texttt{lean4lean}:} Keeping zero Lake deps preserves a minimal 5-kernel trust base (precluding Batteries' \texttt{\#lint}); built-in Lean~4.35 linters pass with 0 warnings. Windows \texttt{lean4lean.exe} fails locally (upstream \texttt{.olean} header mismatch) and is omitted from Table~\ref{tab:kernels}.
 \end{itemize}
 
-\begin{openproblem}[Closed-form $r$-register Trotter degree law and upper bounds]
+\begin{openproblem}[Closed-form slope-$2+$ $r$-register Trotter degree law and upper bounds]
+Theorem~\ref{thm:T11} establishes $D_{3,K}^{\pass}(t) \ge t$ uniformly for all $t \ge 4$ over every char.-$0$ field $K$.
 Does the symmetric $1/m$-Trotter bounce~\eqref{eq:trotter-bounce} achieve $D_{r,\Q}^{\pass}(2m) \ge (r - 1)(2m - 2) + 1$ for \emph{all} $r \ge 3$ and $m \ge 2$ uniformly (with smooth bad primes)?
 What are tight upper bounds on $D_{r,\Q}^{\pass}(t)$ for $r \ge 3, t \ge 4$?
 \end{openproblem}
@@ -825,7 +944,7 @@ Can nonlinear cancellation beat the quadratic bound for any quadratic Boolean ma
 No AI is an author; 5 Lean~4.35 kernels (6 runs, zero \texttt{sorryAx}/\texttt{\_native}; Table~\ref{tab:kernels}) certify Tier-1.
 
 \emph{COI, Export Control, \& Versioning:} Self-funded independent research (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}); no employer, grant, or COI; fundamental math (15~CFR~734.8).
-Release \texttt{v2.0.0} (Concept DOI \href{https://doi.org/10.5281/zenodo.24517198}{10.5281/zenodo.24517198}; prior v1.0.1 DOI \href{https://doi.org/10.5281/zenodo.24517199}{10.5281/zenodo.24517199}; Palomar \texttt{PALOMAR-\allowbreak 2026-\allowbreak 11-\allowbreak 26-\allowbreak 000004} v1): corrections log in \texttt{ERRATA.md}; falsified claims get a dated Zenodo/GitHub withdrawal notice, never silent deletion.
+Release \texttt{v3.0.0} (Concept DOI \href{https://doi.org/10.5281/zenodo.24517198}{10.5281/zenodo.24517198}; prior v1.0.1 DOI \href{https://doi.org/10.5281/zenodo.24517199}{10.5281/zenodo.24517199}; Palomar \texttt{PALOMAR-\allowbreak 2026-\allowbreak 11-\allowbreak 26-\allowbreak 000004} v1): corrections log in \texttt{ERRATA.md}; falsified claims get a dated Zenodo/GitHub withdrawal notice, never silent deletion.
 
 \emph{Data \& Code:} Lean~4.35.0 proofs (\texttt{lean/}, incl.\ \texttt{Palomar\allowbreak Challenge.\allowbreak lean}, \texttt{palomar\_\allowbreak comparator.\allowbreak json}, \texttt{formalization.\allowbreak yaml}), Python/SAT tests (\texttt{experiments/}, \texttt{tests/\allowbreak test\_\allowbreak all.\allowbreak py}), figures (\texttt{scripts/\allowbreak make\_\allowbreak figures.\allowbreak py}), offline verifier (\texttt{docs/}), lockfiles/SBOM (\texttt{requirements.\allowbreak lock.\allowbreak txt}, \texttt{sbom.\allowbreak cdx.\allowbreak json}), and \texttt{MANIFEST.\allowbreak sha256} are Apache-2.0 (code) / CC-BY-4.0 (text/figures); no third-party PDFs~\cite{Vinciguerra2026,Morse2026} are redistributed.
 

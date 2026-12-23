@@ -100,7 +100,7 @@ steps:
   P11.01: {status: n/a, note: "Research impact measured by external replications, Palomar/citation uptake"}
   P11.02: {status: todo, note: "Will collect Lean Zulip / peer feedback after publication"}
   P11.03: {status: todo, note: "Quarterly review post-publication"}
-  P11.04: {status: done, note: "docs/plan/experiments.md (exp1..exp4 + archived LRAT proofs)"}
+  P11.04: {status: done, note: "docs/plan/experiments.md (exp1..exp6 + archived LRAT proofs)"}
   P11.05: {status: done, note: "docs/plan/decision-log.md"}
   P11.06: {status: n/a, note: "Tracked in sibling 0thernes-research-archive repository"}
   P11.07: {status: done, note: "ROADMAP.md"}

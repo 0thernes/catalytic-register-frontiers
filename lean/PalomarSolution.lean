@@ -9,7 +9,7 @@ import all Catalytic.BalancedProduct
 /-!
 # Palomar Comparator Solution (`catalytic-register-frontiers`)
 
-Complete kernel-checked implementation of all 23 Palomar Registry Comparator theorems (`T1`–`T9`),
+Complete kernel-checked implementation of all 28 Palomar Registry Comparator theorems (`T1`–`T13`),
 discharged directly from the verified `Catalytic.*` and `Solution` proof library.
 The definition block below matches the standalone Comparator specification verbatim.
 -/
@@ -236,6 +236,26 @@ structure AddChar (R C : Type u) [CRing R] [CRing C] where
   map_zero : toFun 0 = 1
   map_add : ∀ a b : R, toFun (a + b) = toFun a * toFun b
 def applyPermUnitary {S C : Type u} (U_inv : S → S) (ψ : S → C) : S → C := fun s => ψ (U_inv s)
+
+-- Characteristic-0 fields (`T11a`), weighted-homogeneous partitions (`T12b`), and non-commutative finite differences (`T13a`)
+class FieldK (K : Type u) extends CRing K where
+  inv : K → K
+  mul_inv : ∀ a : K, a ≠ 0 → a * inv a = 1
+  zero_ne_one : (0 : K) ≠ 1
+class Char0Field (K : Type u) extends FieldK K where
+  char_zero : ∀ n : Nat, n ≠ 0 → (CRing.natCast n : K) ≠ 0
+def wPart : List Nat → Nat → Nat
+  | [], _ => 1
+  | d :: rest, D => if d = 0 then 0 else sumNat (D / d + 1) (fun l => wPart rest (D - l * d))
+def wPartTarget (ds : List Nat) (D : Nat) : Nat := sumNat (D + 1) (fun k => wPart ds k)
+def NCRing.natCast {M : Type u} [NCRing M] : Nat → M
+  | 0 => 0 | n + 1 => NCRing.natCast n + 1
+def NCRing.pow {M : Type u} [NCRing M] (a : M) : Nat → M
+  | 0 => 1 | n + 1 => NCRing.pow a n * a
+def listProdNC {M : Type u} [NCRing M] : List M → M
+  | [] => 1 | a :: rest => a * listProdNC rest
+def multiDiffNC {M : Type u} [NCRing M] : List M → (M → M) → M → M
+  | [], f, u => f u | y :: rest, f, u => multiDiffNC rest f (u + y) + -(multiDiffNC rest f u)
 
 end
 
@@ -1064,5 +1084,228 @@ public theorem t9b_quantum_catalytic_phase_kickback :
   let χ' : Catalytic.AddChar R C := ⟨χ.toFun, χ.map_zero, χ.map_add⟩
   intro ψ_cat o w
   exact (Catalytic.Solution.t9b_quantum_catalytic_phase_kickback R W C χ' f U U_inv hU hL hR).1 ψ_cat o w
+
+@[instance_reducible]
+private def toCatFieldK {K : Type u} (inst : FieldK K) : Catalytic.FieldK K where
+  toCRing := toCatCRing inst.toCRing
+  inv := inst.inv
+  mul_inv := inst.mul_inv
+  zero_ne_one := inst.zero_ne_one
+
+@[instance_reducible]
+private def toCatChar0Field {K : Type u} (inst : Char0Field K) : Catalytic.Char0Field K where
+  toFieldK := toCatFieldK inst.toFieldK
+  char_zero := fun n hn => by
+    rw [← natCast_eq inst.toCRing]
+    exact inst.char_zero n hn
+
+public theorem t11a_uniform_three_reg_all_t :
+    ∀ (K : Type) [Char0Field K] (t : Nat), 5 ≤ t →
+      ∃ prog : List (Pass3InstrR K), Pass3Prog.accesses prog = t ∧
+        ∀ x o u v : K, Pass3Prog.exec x prog (o, u, v) = (o + CRing.pow x t, u, v) := by
+  intro K inst t ht
+  rcases @Catalytic.Solution.t11a_uniform_three_reg_all_t K (toCatChar0Field inst) t ht with ⟨hacc, hex⟩
+  refine ⟨(@Catalytic.uniformProg3 K (toCatFieldK inst.toFieldK) t).map pass3FromCat, ?_, ?_⟩
+  · rw [pass3_accesses]; exact hacc
+  · intro x o u v
+    rw [pass3_exec inst.toCRing, pow_eq inst.toCRing]
+    exact hex x o u v
+
+private def pass4SharpInstrToFull {R : Type u} [CRing R] :
+    Catalytic.Pass4SharpInstr R → Pass4FullInstrR R
+  | .addOut terms => .addOut terms
+  | .addWorkW [(_, _, c12), (_, _, c3)] => .addY3 c12 c3
+  | .addWorkW [(_, _, c12)] => .addY3 c12 0
+  | .addWorkW _ => .addY3 0 0
+  | .addWorkV c _ => .addY2 c
+  | .addInputU α => .addInputY1 α
+
+private def isSharpFull {R : Type u} : List (Catalytic.Pass4SharpInstr R) → Prop
+  | [] => True
+  | .addOut _ :: rest => isSharpFull rest
+  | .addWorkW [(1, 1, _), (3, 0, _)] :: rest => isSharpFull rest
+  | .addWorkW [(1, 1, _)] :: rest => isSharpFull rest
+  | .addWorkV _ 2 :: rest => isSharpFull rest
+  | .addInputU _ :: rest => isSharpFull rest
+  | _ :: _ => False
+
+private theorem pass4Sharp_accesses {R : Type u} [CRing R] (p : List (Catalytic.Pass4SharpInstr R)) :
+    Pass4FullProg.accesses (p.map pass4SharpInstrToFull) = Catalytic.Pass4SharpProg.accesses p := by
+  induction p with
+  | nil => rfl
+  | cons i rest ih =>
+    cases i with
+    | addOut _ => exact ih
+    | addWorkW ts =>
+      cases ts with
+      | nil => exact ih
+      | cons t1 r1 =>
+        cases r1 with
+        | nil => exact ih
+        | cons t2 r2 => cases r2 <;> exact ih
+    | addWorkV _ _ => exact ih
+    | addInputU _ => exact congrArg (1 + ·) ih
+
+private theorem pass4Sharp_exec {R : Type u} (inst : CRing R) (x : R) :
+    ∀ (p : List (Catalytic.Pass4SharpInstr R)), isSharpFull p →
+      ∀ (st : R × R × R × R),
+        Pass4FullProg.exec x (p.map pass4SharpInstrToFull) st =
+          @Catalytic.Pass4SharpProg.exec R (toCatCRing inst) x p st := by
+  letI : CRing R := inst
+  letI : Catalytic.CRing R := toCatCRing inst
+  have htriv : ∀ (y1 y2 y3 : R) (ts : List (Nat × Nat × Nat × R)),
+      evalTrivar y1 y2 y3 ts = @Catalytic.evalTrivarS R (toCatCRing inst) y1 y2 y3 ts := by
+    intro y1 y2 y3 ts
+    induction ts with
+    | nil => rfl
+    | cons hd tl ih =>
+      rcases hd with ⟨e1, e2, e3, c⟩
+      change c * (CRing.pow y1 e1 * (CRing.pow y2 e2 * CRing.pow y3 e3)) + evalTrivar y1 y2 y3 tl =
+        c * (Catalytic.CRing.pow y1 e1 * (Catalytic.CRing.pow y2 e2 * Catalytic.CRing.pow y3 e3)) +
+          @Catalytic.evalTrivarS R (toCatCRing inst) y1 y2 y3 tl
+      rw [pow_eq inst, pow_eq inst, pow_eq inst, ih]
+  intro p hp
+  induction p with
+  | nil => intro _; rfl
+  | cons i rest ih =>
+    intro ⟨o, u, v, w⟩
+    cases i with
+    | addOut ts =>
+      have hrest := ih hp
+      change Pass4FullProg.exec x (rest.map pass4SharpInstrToFull) (o + evalTrivar u v w ts, u, v, w) =
+        @Catalytic.Pass4SharpProg.exec R (toCatCRing inst) x rest
+          (o + @Catalytic.evalTrivarS R (toCatCRing inst) u v w ts, u, v, w)
+      rw [htriv]; exact hrest _
+    | addWorkW ts =>
+      match ts, hp with
+      | [(1, 1, c12), (3, 0, c3)], hrest =>
+        have hstep : w + (c12 * (u * v) + c3 * CRing.pow u 3) =
+            w + @Catalytic.evalBivarS R (toCatCRing inst) u v [(1, 1, c12), (3, 0, c3)] := by
+          change w + (c12 * (u * v) + c3 * CRing.pow u 3) =
+            w + (c12 * (Catalytic.CRing.pow u 1 * Catalytic.CRing.pow v 1) +
+              (c3 * (Catalytic.CRing.pow u 3 * Catalytic.CRing.pow v 0) + 0))
+          rw [Catalytic.CRing.pow_one, Catalytic.CRing.pow_one,
+              Catalytic.CRing.pow_zero, Catalytic.CRing.mul_one, Catalytic.CRing.add_zero, pow_eq inst]
+        change Pass4FullProg.exec x (rest.map pass4SharpInstrToFull)
+            (o, u, v, w + (c12 * (u * v) + c3 * CRing.pow u 3)) =
+          @Catalytic.Pass4SharpProg.exec R (toCatCRing inst) x rest
+            (o, u, v, w + @Catalytic.evalBivarS R (toCatCRing inst) u v [(1, 1, c12), (3, 0, c3)])
+        rw [hstep]; exact ih hrest _
+      | [(1, 1, c12)], hrest =>
+        have hstep : w + (c12 * (u * v) + 0 * CRing.pow u 3) =
+            w + @Catalytic.evalBivarS R (toCatCRing inst) u v [(1, 1, c12)] := by
+          change w + (c12 * (u * v) + 0 * CRing.pow u 3) =
+            w + (c12 * (Catalytic.CRing.pow u 1 * Catalytic.CRing.pow v 1) + 0)
+          rw [Catalytic.CRing.pow_one, Catalytic.CRing.pow_one, Catalytic.CRing.zero_mul]
+        change Pass4FullProg.exec x (rest.map pass4SharpInstrToFull)
+            (o, u, v, w + (c12 * (u * v) + 0 * CRing.pow u 3)) =
+          @Catalytic.Pass4SharpProg.exec R (toCatCRing inst) x rest
+            (o, u, v, w + @Catalytic.evalBivarS R (toCatCRing inst) u v [(1, 1, c12)])
+        rw [hstep]; exact ih hrest _
+    | addWorkV c d =>
+      match d, hp with
+      | 2, hrest =>
+        change Pass4FullProg.exec x (rest.map pass4SharpInstrToFull) (o, u, v + c * CRing.pow u 2, w) =
+          @Catalytic.Pass4SharpProg.exec R (toCatCRing inst) x rest (o, u, v + c * Catalytic.CRing.pow u 2, w)
+        rw [pow_eq inst]; exact ih hrest _
+    | addInputU α =>
+      exact ih hp _
+
+public theorem t12a_four_reg_4call_x7_char_ne_2_3 :
+    ∀ (R : Type) [CRing R] (inv486 : R), inv486 * CRing.intCast 486 = 1 →
+      ∃ prog : List (Pass4FullInstrR R), Pass4FullProg.accesses prog = 4 ∧
+        ∀ x o y1 y2 y3 : R, Pass4FullProg.exec x prog (o, y1, y2, y3) = (o + CRing.pow x 7, y1, y2, y3) := by
+  intro R inst inv486 hinv
+  have hinv' : inv486 * @Catalytic.CRing.intCast R (toCatCRing inst) 486 = 1 := by
+    rw [← intCast_eq inst]; exact hinv
+  rcases @Catalytic.Solution.t12a_four_reg_4call_x7_char_ne_2_3 R (toCatCRing inst) inv486 hinv' with ⟨hacc, hex⟩
+  let pcat := @Catalytic.Pass4SharpIntProg.scaleOut R (toCatCRing inst) inv486 Catalytic.prog4_r4_x7
+  have hsf : isSharpFull pcat := by
+    simp [pcat, Catalytic.prog4_r4_x7, Catalytic.Pass4SharpIntProg.scaleOut,
+          Catalytic.Pass4SharpIntInstr.scaleOut, isSharpFull]
+  refine ⟨pcat.map pass4SharpInstrToFull, ?_, ?_⟩
+  · rw [pass4Sharp_accesses]; exact hacc
+  · intro x o y1 y2 y3
+    rw [pass4Sharp_exec inst x pcat hsf, pow_eq inst]
+    exact hex x o y1 y2 y3
+
+private theorem wPart_eq_cat (ds : List Nat) : ∀ D : Nat, wPart ds D = Catalytic.wPart ds D := by
+  induction ds with
+  | nil => intro _; rfl
+  | cons d rest ih =>
+    intro D
+    unfold wPart Catalytic.wPart
+    by_cases hd : d = 0
+    · simp [hd]
+    · simp only [hd, ↓reduceIte]
+      have hsn : ∀ (n : Nat) (f g : Nat → Nat), (∀ i < n, f i = g i) →
+          sumNat n f = Catalytic.sumNat n g := by
+        intro n f g h
+        induction n with
+        | zero => rfl
+        | succ k ihk =>
+          change sumNat k f + f k = Catalytic.sumNat k g + g k
+          rw [ihk (fun i hi => h i (by omega)), h k (Nat.lt_succ_self k)]
+      exact hsn _ _ _ (fun l _ => ih (D - l * d))
+
+private theorem wPartTarget_eq_cat (ds : List Nat) (D : Nat) :
+    wPartTarget ds D = Catalytic.wPartTarget ds D := by
+  unfold wPartTarget Catalytic.wPartTarget
+  have hsn : ∀ (n : Nat) (f g : Nat → Nat), (∀ i < n, f i = g i) →
+      sumNat n f = Catalytic.sumNat n g := by
+    intro n f g h
+    induction n with
+    | zero => rfl
+    | succ k ihk =>
+      change sumNat k f + f k = Catalytic.sumNat k g + g k
+      rw [ihk (fun i hi => h i (by omega)), h k (Nat.lt_succ_self k)]
+  exact hsn _ _ _ (fun k _ => wPart_eq_cat ds k)
+
+public theorem t12b_weighted_simplex_barrier :
+    (∀ (ds : List Nat), (∀ x ∈ ds, 0 < x) → ∀ (t D : Nat), 1 ≤ t →
+      wPartTarget ds D ≤ t * wPart ds D → D ≤ (ds.length + 1) * (t - 1)) ∧
+    (4 ^ 7 < 7 ^ 5 ∧ ∀ (d1 d2 t D : Nat), 0 < d1 → 0 < d2 → 13 ≤ t →
+      wPartTarget [d1, d2] D ≤ t * wPart [d1, d2] D → D ≤ 3 * t - 3 ∧ D ^ 5 < t ^ 7) := by
+  refine ⟨fun ds hpos t D ht hdim => ?_, Catalytic.Solution.t12b_weighted_simplex_barrier.2.1,
+          fun d1 d2 t D hd1 hd2 ht hdim => ?_⟩
+  · rw [wPartTarget_eq_cat, wPart_eq_cat] at hdim
+    exact Catalytic.Solution.t12b_weighted_simplex_barrier.1 ds hpos t D ht hdim
+  · rw [wPartTarget_eq_cat, wPart_eq_cat] at hdim
+    exact Catalytic.Solution.t12b_weighted_simplex_barrier.2.2 d1 d2 t D hd1 hd2 ht hdim
+
+public theorem t12c_trotter_optimality_all_r_ge_5 :
+    ∀ (r t : Nat), 5 ≤ r → 6 ≤ t →
+      ∃ p q : Nat, 0 < q ∧ 4 ^ p < t ^ q ∧ ((r - 1) * t - (2 * r - 3)) ^ q < (2 * r - 1) ^ p :=
+  Catalytic.Solution.t12c_trotter_optimality_all_r_ge_5
+
+public theorem t13a_noncomm_cook_mertz_diff :
+    ∀ (M : Type) [NCRing M] (ys : List M), (∀ a ∈ ys, ∀ b ∈ ys, a * b = b * a) →
+      ∀ u : M,
+        (∀ m : Nat, m < ys.length → multiDiffNC ys (fun z => NCRing.pow z m) u = 0) ∧
+        multiDiffNC ys (fun z => NCRing.pow z ys.length) u = NCRing.natCast (fact ys.length) * listProdNC ys := by
+  intro M inst ys hcomm u
+  have hncNat : ∀ n : Nat, @NCRing.natCast M inst n = @Catalytic.NCRing.natCast M (toCatNCRing inst) n := by
+    intro n; induction n with | zero => rfl | succ k ih => exact congrArg (· + (1 : M)) ih
+  have hncPow : ∀ (a : M) (n : Nat), @NCRing.pow M inst a n = @Catalytic.NCRing.pow M (toCatNCRing inst) a n := by
+    intro a n; induction n with | zero => rfl | succ k ih => exact congrArg (· * a) ih
+  have hprod : ∀ L : List M, @listProdNC M inst L = @Catalytic.listProdNC M (toCatNCRing inst) L := by
+    intro L; induction L with | nil => rfl | cons hd tl ih => exact congrArg (hd * ·) ih
+  have hdiff : ∀ (L : List M) (f g : M → M), (∀ z, f z = g z) → ∀ v : M,
+      @multiDiffNC M inst L f v = @Catalytic.multiDiffNC M (toCatNCRing inst) L g v := by
+    intro L f g hfg
+    induction L with
+    | nil => intro v; exact hfg v
+    | cons y rest ih =>
+      intro v
+      change @multiDiffNC M inst rest f (v + y) + -(@multiDiffNC M inst rest f v) =
+        @Catalytic.multiDiffNC M (toCatNCRing inst) rest g (v + y) +
+          -(@Catalytic.multiDiffNC M (toCatNCRing inst) rest g v)
+      rw [ih (v + y), ih v]
+  have hfact : ∀ n : Nat, fact n = Catalytic.fact n := by
+    intro n; induction n with | zero => rfl | succ k ih => exact congrArg ((k + 1) * ·) ih
+  rcases @Catalytic.Solution.t13a_noncomm_cook_mertz_diff M (toCatNCRing inst) ys hcomm u with ⟨h0, htop⟩
+  refine ⟨fun m hm => ?_, ?_⟩
+  · rw [hdiff ys _ _ (fun z => hncPow z m) u]; exact h0 m hm
+  · rw [hdiff ys _ _ (fun z => hncPow z ys.length) u, hncNat, hfact, hprod]; exact htop
 
 end Catalytic.Palomar

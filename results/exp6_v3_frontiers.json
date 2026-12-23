@@ -1,0 +1,208 @@
+{
+  "t10_char0_two_register": {
+    "exact_char0_dichotomy_verified": true,
+    "feasible_monomials_replayed_on_Q_u_x": 37,
+    "impossible_degrees_annihilated": 31,
+    "t_range_tested": [
+      1,
+      8
+    ]
+  },
+  "t11_uniform_three_register": {
+    "harmonic_positivity_verified_range": [
+      5,
+      50
+    ],
+    "harmonic_samples": [
+      {
+        "gap_exact": "-5/6",
+        "lead_coeff_Ct_exact": "-2",
+        "t": 5
+      },
+      {
+        "gap_exact": "-17/12",
+        "lead_coeff_Ct_exact": "34/3",
+        "t": 6
+      },
+      {
+        "gap_exact": "-28/15",
+        "lead_coeff_Ct_exact": "-64",
+        "t": 7
+      },
+      {
+        "gap_exact": "-67/30",
+        "lead_coeff_Ct_exact": "402",
+        "t": 8
+      },
+      {
+        "gap_exact": "-89/35",
+        "lead_coeff_Ct_exact": "-2848",
+        "t": 9
+      },
+      {
+        "gap_exact": "-787/280",
+        "lead_coeff_Ct_exact": "113328/5",
+        "t": 10
+      },
+      {
+        "gap_exact": "-3839/1260",
+        "lead_coeff_Ct_exact": "-201024",
+        "t": 11
+      },
+      {
+        "gap_exact": "-821/252",
+        "lead_coeff_Ct_exact": "1970400",
+        "t": 12
+      }
+    ],
+    "prog4_x5": {
+      "bad_primes": [
+        2,
+        3
+      ],
+      "degree": 5,
+      "out_scale": 54,
+      "t": 4,
+      "verified": true
+    },
+    "uniform_prog3_replays": [
+      {
+        "accesses": 5,
+        "degree": 5,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "-2",
+        "t": 5
+      },
+      {
+        "accesses": 6,
+        "degree": 6,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "34/3",
+        "t": 6
+      },
+      {
+        "accesses": 7,
+        "degree": 7,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "-64",
+        "t": 7
+      },
+      {
+        "accesses": 8,
+        "degree": 8,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "402",
+        "t": 8
+      },
+      {
+        "accesses": 9,
+        "degree": 9,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "-2848",
+        "t": 9
+      },
+      {
+        "accesses": 10,
+        "degree": 10,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "113328/5",
+        "t": 10
+      },
+      {
+        "accesses": 11,
+        "degree": 11,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "-201024",
+        "t": 11
+      },
+      {
+        "accesses": 12,
+        "degree": 12,
+        "exact_Q_poly_verified": true,
+        "lead_coeff_Ct": "1970400",
+        "t": 12
+      }
+    ]
+  },
+  "t12_four_reg_sharpening_and_barriers": {
+    "t12a_prog4_r4_x7": {
+      "accesses": 4,
+      "bad_primes": [
+        2,
+        3
+      ],
+      "degree": 7,
+      "out_scale": 486,
+      "prime_factorization": {
+        "2": 1,
+        "3": 5
+      },
+      "registers": 4,
+      "verified_over_Z_F5_F7": true
+    },
+    "t12b_r4_t_ge_13_barrier_verified_up_to": 200,
+    "t12b_simplex_centroid_cases_verified": 204,
+    "t12c_all_r_ge_5_pairs_verified": 3045,
+    "t12c_unique_improving_register_counts": [
+      3,
+      4
+    ]
+  },
+  "t13_true_noncomm_matrix_powering": {
+    "t13a_noncomm_M2Z_M3Z_verified": true,
+    "t13b_field_modulus": 17,
+    "t13b_matrix_dim": 2,
+    "t13b_replays": [
+      {
+        "N": 1,
+        "accesses": 4,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 0,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 34.67
+      },
+      {
+        "N": 2,
+        "accesses": 6,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 0,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 34.67
+      },
+      {
+        "N": 13,
+        "accesses": 32,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 1,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 277.33
+      },
+      {
+        "N": 14,
+        "accesses": 40,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 1,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 277.33
+      },
+      {
+        "N": 20,
+        "accesses": 64,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 1,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 277.33
+      },
+      {
+        "N": 27,
+        "accesses": 56,
+        "all_catalysts_noncommuting_and_restored": true,
+        "ell": 1,
+        "scalar_registers": 22,
+        "upper_bound_104_8_ell_div_3": 277.33
+      }
+    ],
+    "t13b_scalar_registers": 22
+  },
+  "version": "3.0.0"
+}

@@ -4,7 +4,7 @@ module
 public import Catalytic
 
 /-!
-# Formal Challenge Statements (`T1`–`T9` and Corollaries — `v2.0.0`)
+# Formal Challenge Statements (`T1`–`T13` and Corollaries — `v3.0.0`)
 
 Exported literal theorem specifications for independent audit (Palomar convention).
 All proofs live in `Solution.lean` and `Catalytic.*`; this file defines only propositions.
@@ -498,6 +498,123 @@ def T9c_QuantumCliffordHierarchySeparation : Prop :=
     U (o, w) = (o + rangeProd xs 0 (2 ^ k), w) ∧
     applyPermUnitary U_inv (fun s => pauliZChar.toFun (-s.1) * ψ_cat s.2) (o, w) =
       pauliZChar.toFun (rangeProd xs 0 (2 ^ k)) * (pauliZChar.toFun (-o) * ψ_cat w))
+
+/-! ### `v3.0.0` Frontier Breakthroughs (`T10`–`T13`) -/
+
+/-- **T10a (Exact Characteristic-0 Two-Register Dichotomy — Formal Vinciguerra Theorem 3.5):**
+For EVERY characteristic-0 field `K` (`Char0Field K`, including `RatQ = ℚ`), EVERY access budget `t ≥ 1`,
+and EVERY univariate polynomial `f ∈ K[x]`, `f ∈ RP^{pass}_K(2, t)` iff every degree `d ≥ 2` with
+`f[d] ≠ 0` satisfies `d ≤ t - 1`. -/
+def T10a_Char0TwoRegDichotomy : Prop :=
+  ∀ (K : Type) [Char0Field K] (t : Nat), 1 ≤ t → ∀ (f : List K),
+    InRPPass2K K t f ↔ ∀ d : Nat, 2 ≤ d → f.getD d 0 ≠ 0 → d ≤ t - 1
+
+/-- **T10b (Bi-Directional `K`-Algebra Soundness & Completeness via `FPS (FPS K)`):**
+For EVERY commutative ring `K`, `CleanlyComputes2K K prog f` holds iff literal `K`-algebra
+execution `Pass2KProg.execAlg` cleanly computes `f` over EVERY commutative `K`-algebra `(R, φ)`. -/
+def T10b_Pass2KAlgEquiv : Prop :=
+  ∀ (K : Type) [CRing K] (prog : List (Pass2KInstr K)) (f : List K),
+    CleanlyComputes2K K prog f ↔
+      ∀ (R : Type) [CRing R] (φ : KHom K R) (o u x : R),
+        Pass2KProg.execAlg φ x prog (o, u) = (o + evalPolyKAlg φ f x, u)
+
+/-- **T10c (Direct Literal-`K`-Algebra Vinciguerra Theorem 3.5 — Zero Symbolic Intermediates):**
+Stated directly on literal `Pass2KProg.execAlg` across all commutative `K`-algebras `(R, φ)` for
+every characteristic-0 field `K`, every `t ≥ 1`, and every `f : List K`. -/
+def T10c_Char0TwoRegLiteralAlg : Prop :=
+  ∀ (K : Type) [Char0Field K] (t : Nat), 1 ≤ t → ∀ (f : List K),
+    (∃ prog : List (Pass2KInstr K), Pass2KProg.accesses prog ≤ t ∧
+      ∀ (R : Type) [CRing R] (φ : KHom K R) (o u x : R),
+        Pass2KProg.execAlg φ x prog (o, u) = (o + evalPolyKAlg φ f x, u)) ↔
+      ∀ d : Nat, 2 ≤ d → f.getD d 0 ≠ 0 → d ≤ t - 1
+
+/-- **T11a (Uniform Infinite All-`t` Three-Register Passive Powering in Characteristic `0`):**
+Via exact Bombieri–Weyl harmonic-number apolarity, for EVERY characteristic-0 field `K` and
+EVERY `t ≥ 5` to infinity, `uniformProg3 K t` makes strictly `t` input accesses and cleanly
+computes `x^t` in 3 passive registers. -/
+def T11a_UniformThreeRegAllT : Prop :=
+  ∀ (K : Type) [Char0Field K] (t : Nat), 5 ≤ t →
+    Pass3Prog.accesses (uniformProg3 K t) = t ∧
+    ∀ x o u v : K, Pass3Prog.exec x (uniformProg3 K t) (o, u, v) = (o + CRing.pow x t, u, v)
+
+/-- **T11b (Uniform Infinite All-`t` Three-vs.-Two Strict Separation — Partially Resolves `O1`):**
+For EVERY characteristic-0 field `K` and EVERY `t ≥ 4` to infinity, `D_{3, K}^{pass}(t) ≥ t > t - 1 = D_{2, K}^{pass}(t)`:
+there exists `d ≥ t` (`d = 5` at `t = 4`, `d = t` at `t ≥ 5`) cleanly computable in `t` accesses
+with 3 passive registers yet provably impossible in `t` accesses with 2 passive registers. -/
+def T11b_ThreeBeatsTwoAllT : Prop :=
+  ∀ (K : Type) [Char0Field K] (t : Nat), 4 ≤ t →
+    ∃ d : Nat, t ≤ d ∧
+      (∃ prog : List (Pass3InstrR K),
+        Pass3Prog.accesses prog = t ∧
+        ∀ x o u v : K, Pass3Prog.exec x prog (o, u, v) = (o + CRing.pow x d, u, v)) ∧
+      ¬ InRPPass2K K t (monomialK d)
+
+/-- **T12a (Sharpened Pure-Integer 4-Register 4-Call `x^7` Valid Over `𝔽_5` & `𝔽_7`):**
+Pure-integer antisymmetric Tschirnhaus program `prog4_r4_x7` with scaling constant `D = 486 = 2 * 3^5`
+(bad primes strictly `{2, 3}`), sharpening Vinciguerra Thm. 2.3 (`p > 7`) and `T6b` (`p ≥ 7`) down
+to every commutative ring where `486` is invertible, including `𝔽_5` and `𝔽_7`. -/
+def T12a_FourReg4CallX7CharNe23 : Prop :=
+  ∀ (R : Type) [CRing R] (inv486 : R), inv486 * CRing.intCast 486 = 1 →
+    Pass4SharpProg.accesses (Pass4SharpIntProg.scaleOut inv486 prog4_r4_x7) = 4 ∧
+    ∀ x o u v w : R,
+      Pass4SharpProg.exec x (Pass4SharpIntProg.scaleOut inv486 prog4_r4_x7) (o, u, v, w) =
+        (o + CRing.pow x 7, u, v, w)
+
+/-- **T12b (Universal Simplex-Centroid Weighted-Homogeneous Barrier & `r = 4` Finite-Window Localization `t ≤ 12`):**
+For every positive weight list `ds`, any `t`-vertex weighted-homogeneous passive ansatz satisfying
+`wPartTarget ds D ≤ t * wPart ds D` obeys `D ≤ (ds.length + 1) * (t - 1)`. At `r = 4` (`ds = [d1, d2]`),
+for every `t ≥ 13`, `D ≤ 3t - 3` and `D^5 < t^7` while `4^7 < 7^5` (`log_D t > 5/7 > log_7 4`). -/
+def T12b_WeightedSimplexBarrier : Prop :=
+  (∀ (ds : List Nat), (∀ x ∈ ds, 0 < x) → ∀ (t D : Nat), 1 ≤ t →
+    wPartTarget ds D ≤ t * wPart ds D → D ≤ (ds.length + 1) * (t - 1)) ∧
+  (4 ^ 7 < 7 ^ 5 ∧
+    ∀ (d1 d2 t D : Nat), 0 < d1 → 0 < d2 → 13 ≤ t →
+      wPartTarget [d1, d2] D ≤ t * wPart [d1, d2] D →
+      D ≤ 3 * t - 3 ∧ D ^ 5 < t ^ 7)
+
+/-- **T12c (Complete Pure-`Nat` Trotter-Bounce Optimality Classification for ALL `r ≥ 5, t ≥ 6`):**
+Using pure natural-number exponentiation, proves that for EVERY `r ≥ 5` and EVERY `t ≥ 6`, the multi-step
+Trotter bounce degree `D(r, t) = (r - 1)t - (2r - 3)` satisfies `log_{D(r,t)} t > log_{2r - 1} 4`,
+establishing that `r ∈ {3, 4}` are the unique register counts beating Vinciguerra's 4-call exponent
+along the multi-step Trotter bounce curve. -/
+def T12c_TrotterOptimalityAllRGe5 : Prop :=
+  ∀ (r t : Nat), 5 ≤ r → 6 ≤ t →
+    ∃ p q : Nat,
+      0 < q ∧
+      4 ^ p < t ^ q ∧
+      ((r - 1) * t - (2 * r - 3)) ^ q < (2 * r - 1) ^ p
+
+/-- **T13a (General Non-Commutative Cook–Mertz Finite-Difference Identity over Any `NCRing M`):**
+For EVERY associative unital non-commutative ring `M`, EVERY pairwise-commuting list `ys : List M`,
+and **EVERY arbitrary non-commuting catalytic element `u : M`**, `multiDiffNC ys (·^m) u = 0` for
+`m < ys.length` and `multiDiffNC ys (·^ys.length) u = (ys.length)! * listProdNC ys`. -/
+def T13a_NoncommCookMertzDiff : Prop :=
+  ∀ (M : Type) [NCRing M] (ys : List M),
+    (∀ a ∈ ys, ∀ b ∈ ys, a * b = b * a) →
+    ∀ u : M,
+      (∀ m : Nat, m < ys.length → multiDiffNC ys (fun z => NCRing.pow z m) u = 0) ∧
+      multiDiffNC ys (fun z => NCRing.pow z ys.length) u =
+        NCRing.natCast (fact ys.length) * listProdNC ys
+
+/-- **T13b (True Non-Commuting-Catalyst `O(m^4)`-Scalar Matrix Powering `A^N` for ALL `m ≥ 1, N ≥ 1`):**
+Removes `v2.0.0` `T7c`'s `SubalgGen A` commuting-catalyst restriction! Over ANY `CRing R` where
+`D_8 = 2^23 * 3^8 * 5^8 * 7^7`, `13!`, and `(ℓ + 1)!` are invertible, constructs a literal 4-slot
+passive matrix program on `(O, U, W, V)` (`3 * m^2 + C(m^2 + 1, 2)` scalars, `O` strictly passive)
+with `3 * accesses < 104 * 8^ℓ` (`O(N^{log_13 8})`) cleanly computing `O ← O + A^N` for **EVERY
+arbitrary non-commuting catalytic triple `(O, U, W : Mat m R)` and `V : Sym2Vec R (m * m)`**. -/
+def T13b_TrueNoncommMatPowNQuad : Prop :=
+  ∀ (m : Nat) (hm : 0 < m) (R : Type) [CRing R] (N : Nat), 1 ≤ N →
+    ∀ (invD8 invFact13 invFactLen : R),
+      invD8 * CRing.intCast 17705420793446400000000 = 1 →
+      invFact13 * CRing.natCast (fact 13) = 1 →
+      invFactLen * CRing.natCast (fact (baseDigits 13 (by decide) N).length) = 1 →
+      ∃ prog : List (MatPass4Instr m R),
+        let ℓ := (baseDigits 13 (by decide) N).length - 1
+        13 ^ ℓ ≤ N ∧
+        3 * MatPass4Prog.accesses prog < 104 * 8 ^ ℓ ∧
+        (upperPairs (m * m)).length = choose (m * m + 1) 2 ∧
+        ∀ (A O U W : Mat m R) (V : Sym2Vec R (m * m)),
+          MatPass4Prog.exec hm A prog (O, U, W, V) = (O + NCRing.pow A N, U, W, V)
 
 end
 

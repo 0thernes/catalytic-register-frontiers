@@ -1,6 +1,6 @@
 # Security, Supply-Chain, and Integrity Scan Report
-Date: 2026-11-23 (updated 2026-12-23 for v2.0.0 — T5-T9 Frontiers, 38 Theorems / 40 Audited Decls)
-Repository: catalytic-register-frontiers (v2.0.0)
+Date: 2026-11-23 (updated 2026-12-23 for v3.0.0 — T10-T13 Frontiers, 48 Theorems / 50 Audited Decls)
+Repository: catalytic-register-frontiers (v3.0.0)
 Pipeline Artifact: P7.F3
 
 ## 1. Secret & Credential Scan
@@ -8,10 +8,10 @@ Pipeline Artifact: P7.F3
 - Result: PASS (0 secrets found; `.env.example` documents optional local binary path overrides only; zero runtime network credentials required; hardcoded user paths removed from `scripts/run_all.ps1` and `experiments/exp4_boolean_mc_companion.py`).
 
 ## 2. Lean 4.35 Trust-Base & Forbidden-Token Scan
-- Scope: All 19 core proof `.lean` files under `lean/` (14,160 lines total, longest 1,511 lines [`Pass2Soundness.lean`]) plus standalone Palomar contract pair (`PalomarChallenge.lean` 369 lines, `PalomarSolution.lean` 1,068 lines; 21 files / 15,597 lines total).
-- Forbidden tokens (`sorry`, `admit`, `native_decide`, `implemented_by`, `unsafe`, modifier-aware custom `axiom`, `@[extern]`): 0 matches across all 20 proof/solution modules (PASS); `PalomarChallenge.lean` has zero imports and Comparator placeholder `sorry` only.
-- Axioms (`VerifyAxioms.lean`): 40/40 declarations strictly within `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `_native` / `Lean.ofReduceBool` / `Lean.trustCompiler`, non-empty output asserted in CI and both runners) (PASS).
-- Multi-kernel replay (`results/six_kernel_audit.txt`): 5 distinct locally reproducible kernel implementations across 6 native runs PASS (`lean`, `leanchecker --fresh`, `leanchecker-paranoid`, `con-leche --verified` [4,829 `Solution` / 3,779 `PalomarSolution` decls], `con-ron --verified` [4,829 / 3,779 decls], `nanoda_bin 0.4.19` [5,193 / 4,131 decls]). Upstream Windows `lean4lean.exe` `.olean` header mismatch retained as external `problem` and excluded from completed local kernel count.
+- Scope: All 23 core proof `.lean` files under `lean/` (21,893 lines total, longest 2,363 lines [`TrueNoncommMatrixLift.lean`]) plus standalone Palomar contract pair (`PalomarChallenge.lean` 415 lines, `PalomarSolution.lean` 1,311 lines; 25 files / 23,619 lines total).
+- Forbidden tokens (`sorry`, `admit`, `native_decide`, `implemented_by`, `unsafe`, modifier-aware custom `axiom`, `@[extern]`): 0 matches across all 24 proof/solution modules (PASS); `PalomarChallenge.lean` has zero imports and Comparator placeholder `sorry` only.
+- Axioms (`VerifyAxioms.lean`): 50/50 declarations strictly within `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `_native` / `Lean.ofReduceBool` / `Lean.trustCompiler`, non-empty output asserted in CI and both runners) (PASS).
+- Multi-kernel replay (`results/six_kernel_audit.txt`): 5 distinct locally reproducible kernel implementations across 6 native runs PASS (`lean`, `leanchecker --fresh`, `leanchecker-paranoid`, `con-leche --verified` [6,171 `Solution` / 4,594 `PalomarSolution` decls], `con-ron --verified` [6,171 / 4,594 decls], `nanoda_bin 0.4.19` [6,580 / 4,969 decls]). Upstream Windows `lean4lean.exe` `.olean` header mismatch retained as external `problem` and excluded from completed local kernel count.
 
 ## 3. Supply-Chain & Licensing Inventory
 - Lean external packages: 0 (`lean/lake-manifest.json` empty; zero Mathlib dependency).
@@ -27,4 +27,4 @@ Pipeline Artifact: P7.F3
 - Browser PWA (`docs/index.html`, `docs/catalytic-engine.js`, `docs/sw.js` `v1.9.1`): strict zero-exfiltration CSP (`connect-src 'self'; object-src 'none'`), full HTML/quote escaping in `esc()`, zero-script CSP (`default-src 'none'; style-src 'unsafe-inline';`) on exported standalone HTML proof reports, 2 MiB file-size cap on external certificate uploads, and independent exact re-execution across all 7 certificate families (including `N=1, p=0`).
 - Fixed `.hypothesis/` cache-tracking leakage and global `.gitignore` `.env.example` omission (`ERRATA.md`).
 - Continuous DigiCert RFC 3161 TSA verification wired into `scripts/run_all.ps1`, `scripts/run_all.sh`, and `.github/workflows/ci.yml`.
-- Guarded permanently by all 36 regression tests in `tests/test_all.py` (including Pass 7–23 permanent guards `test_pass7_*` through `test_pass23_nonvac_fps_lrat_header_citation_regex_and_sw_cache()`).
+- Guarded permanently by all 38 regression tests in `tests/test_all.py` (including Pass 7–23 permanent guards plus `test_v2_frontiers_t5_to_t9_exact_and_mutants()` and `test_v3_frontiers_t10_to_t13_exact_and_mutants()`).

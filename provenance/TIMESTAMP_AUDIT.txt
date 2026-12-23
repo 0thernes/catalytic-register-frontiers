@@ -1,14 +1,15 @@
 # Cryptographic Trusted Timestamp Audit (provenance/TIMESTAMP_AUDIT.txt)
-Date (UTC): 2026-12-23T19:11:32Z
+Date (UTC): 2026-12-23T21:13:27Z
 Target: MANIFEST.sha256
-MANIFEST.sha256 SHA-256: 463e705e9cc57f67d1a2af5e804257e954025848fb9f3ce00ef6cd08c32c6de2
-MANIFEST.sha256.tsr SHA-256: 370e0e5dc2028ff4900e0c2c888a7bb2f4dc8d79cfd5e554d73e2e0fbf657400
-MANIFEST.sha256.ots SHA-256: 74f10a373e9db3fd77f413e7896d2e5195805889749b10fb68593c3c98504378
+MANIFEST.sha256 SHA-256: efaead8d250a48e476c37f174ceb3afefef437af1ea2c9d0b953acc45f0d3c03
+MANIFEST.sha256.tsr SHA-256: 73cf7a73961be764fbae120612521bfbe382ae0208e7446908c766dc18e5e854
+MANIFEST.sha256.ots SHA-256: 1ae7731235189da342eeb9a187531913ab04bda5b498af110a7803503fc23893
 
 ## 1. DigiCert RFC 3161 Trusted Timestamp (TSA: http://timestamp.digicert.com)
 Verification Command (POSIX / Git Bash):
   openssl ts -verify -data MANIFEST.sha256 -in provenance/MANIFEST.sha256.tsr -CAfile /usr/ssl/certs/ca-bundle.crt
 Verification Result: Verification: OK
+Using configuration from /usr/ssl/openssl.cnf
 
 Status info:
 Status: Granted.
@@ -20,13 +21,13 @@ Version: 1
 Policy OID: 2.16.840.1.114412.7.1
 Hash Algorithm: sha256
 Message data:
-    0000 - 46 3e 70 5e 9c c5 7f 67-d1 a2 af 5e 80 42 57 e9   F>p^...g...^.BW.
-    0010 - 54 02 58 48 fb 9f 3c e0-0e f6 cd 08 c3 2c 6d e2   T.XH..<......,m.
-Serial number: 0xED9D5EF6A073610DD9959E79D4A33889
-Time stamp: Dec 23 19:11:32 2026 GMT
+    0000 - ef ae ad 8d 25 0a 48 e4-76 c3 7f 17 4c eb 3a fe   ....%.H.v...L.:.
+    0010 - fe f4 37 af 1e a2 c9 d0-b9 53 ac c4 5f 0d 3c 03   ..7......S.._.<.
+Serial number: 0x3973F8DB874F5D336414360BF67AAEC3
+Time stamp: Dec 23 21:13:28 2026 GMT
 Accuracy: unspecified
 Ordering: no
-Nonce: 0x6EEE7FEA388E2691
+Nonce: 0x18A11E231CEB82D3
 TSA: unspecified
 Extensions:
 

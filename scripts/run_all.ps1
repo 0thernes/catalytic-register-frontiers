@@ -72,8 +72,8 @@ if re.search(r'sorryAx|_native|Lean\.ofReduceBool|Lean\.trustCompiler', actual):
     sys.exit(1)
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 lines = [ln.strip() for ln in actual.splitlines() if ln.strip()]
-if len(lines) != 40:
-    print(f'Expected 40 audited axiom lines, got {len(lines)}', file=sys.stderr)
+if len(lines) != 50:
+    print(f'Expected 50 audited axiom lines, got {len(lines)}', file=sys.stderr)
     sys.exit(1)
 for ln in lines:
     if ln.endswith('does not depend on any axioms'):
@@ -86,7 +86,7 @@ for ln in lines:
     if extra:
         print(f'DISALLOWED AXIOMS {extra} IN: {ln}', file=sys.stderr)
         sys.exit(1)
-print(f'Strict 3-axiom allowlist verified on {len(lines)}/40 declarations.')
+print(f'Strict 3-axiom allowlist verified on {len(lines)}/50 declarations.')
 "@
             if ($LASTEXITCODE -ne 0) { return }
             & lake env leanchecker --fresh Solution
@@ -120,7 +120,8 @@ function Invoke-Experiments {
         "experiments/exp2_three_register_breakthrough.py",
         "experiments/exp3_bilinear_and_balanced.py",
         "experiments/exp4_boolean_mc_companion.py",
-        "experiments/exp5_v2_frontiers.py"
+        "experiments/exp5_v2_frontiers.py",
+        "experiments/exp6_v3_frontiers.py"
     )
     Push-Location -LiteralPath $Repo
     try {

@@ -289,7 +289,7 @@
 </head>
 <body>
 <main>
-  <h1>Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents in Passive Catalytic Register Programs</h1>
+  <h1>Finite-Field &amp; Characteristic-0 Dichotomies, Uniform All-t Separation, Sub-0.70 Four-Register Trotter Powering, Non-Commuting Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs</h1>
   <p class="meta">
     <strong>Author:</strong> Alexander S. Donahue (Independent Researcher, Spokane, WA, USA) &middot;
     <strong>ORCID:</strong> <a href="https://orcid.org/0009-0006-8168-9648">0009-0006-8168-9648</a> &middot;
@@ -300,7 +300,7 @@
   </p>
   <div class="pills">
     <span class="pill">Lean 4.35.0 &middot; Zero Mathlib</span>
-    <span class="pill">14 Core Modules &middot; 22 Theorems + Non-Vacuity</span>
+    <span class="pill">23 Core Modules &middot; 48 Theorems + Non-Vacuity</span>
     <span class="pill">5 Kernels (6 Runs) PASS</span>
     <span class="pill">8 / 8 LRAT UNSAT Proofs Verified</span>
     <span class="pill info">Adaptive Forking Offline PWA v1.9</span>
@@ -308,8 +308,8 @@
   </div>
 
   <div class="grid">
-    <div class="stat"><div class="k">0.810714</div><div class="l">3-reg exponent log<sub>13</sub> 8, smallest among the constructed programs, not proved optimal (4-register bound down from log<sub>5</sub> 4 &approx; 0.86135)</div></div>
-    <div class="stat"><div class="k">24 / 24</div><div class="l">Lean decls strictly in [propext, Classical.choice, Quot.sound]</div></div>
+    <div class="stat"><div class="k">0.69856</div><div class="l">Sub-0.70 4-reg exponent log<sub>13</sub> 6 (T6b, shattering log<sub>7</sub> 4 &approx; 0.71241) + 3-reg log<sub>13</sub> 8 &approx; 0.81071 &amp; O(m<sup>4</sup>) non-commuting matrix lift (T13b)</div></div>
+    <div class="stat"><div class="k">50 / 50</div><div class="l">Lean decls strictly in [propext, Classical.choice, Quot.sound] (6,171 / 6,580 kernel decls)</div></div>
     <div class="stat"><div class="k">18,932</div><div class="l">Verified CaDiCaL 2.1.2 LRAT UNSAT steps across 8/8 certificates</div></div>
     <div class="stat"><div class="k">100% REUSE</div><div class="l">All tracked files covered by inline SPDX + REUSE.toml</div></div>
   </div>
@@ -578,7 +578,7 @@ node catalytic-engine.js bench</code></pre>
   <!-- =================================================================== -->
   <div class="card">
     <h2>Interactive Formal Dependency Blueprint (Lean 4.35.0 Module DAG)</h2>
-    <p>Every Tier-1 theorem in <code>paper/main.tex</code> maps to a self-contained zero-Mathlib Lean 4.35.0 <code>module</code> audited across 5 distinct locally reproducible kernel implementations in 6 runs: <code>lean</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-leche --verified</code> (3,644 decls), <code>con-ron --verified</code> (3,644 decls), and <code>nanoda_bin 0.4.19</code> (3,644 decls).</p>
+    <p>Every Tier-1 theorem in <code>paper/main.tex</code> maps to a self-contained zero-Mathlib Lean 4.35.0 <code>module</code> audited across 5 distinct locally reproducible kernel implementations in 6 runs: <code>lean</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-leche --verified</code> (6,171 decls), <code>con-ron --verified</code> (6,171 decls), and <code>nanoda_bin 0.4.19</code> (6,580 decls).</p>
     <div class="svg-wrap">
       <svg viewBox="0 0 1080 450" width="1080" height="450" role="img" aria-label="Formal Lean 4.35 Module Dependency Graph">
         <defs>
@@ -659,7 +659,7 @@ node catalytic-engine.js bench</code></pre>
           <!-- Layer 4: Palomar Contract & Verification -->
           <rect x="836" y="98" width="224" height="56" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
           <text x="948" y="122" text-anchor="middle" fill="#fef08a" font-weight="700">Challenge.lean</text>
-          <text x="948" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10.5">38 Public Prop Specifications</text>
+          <text x="948" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10.5">48 Public Prop Specifications</text>
 
           <rect x="836" y="188" width="224" height="56" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
           <text x="948" y="212" text-anchor="middle" fill="#f8fafc" font-weight="700">Solution.lean</text>
@@ -685,12 +685,13 @@ node catalytic-engine.js bench</code></pre>
   <div class="card">
     <h2>Tier-1 Machine-Checked Theorems &amp; Witnesses</h2>
     <div class="filter-bar" role="group" aria-label="Filter theorems by family">
-      <button class="filter-btn active" aria-pressed="true" onclick="filterRows('all', this)">All (39)</button>
+      <button class="filter-btn active" aria-pressed="true" onclick="filterRows('all', this)">All (49)</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T1', this)">T1 Prime/Ext Dichotomy</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T2', this)">T2 Bilinear Frobenius</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T3', this)">T3 3-Reg Powering</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T4', this)">T4 Balanced Product</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('V2', this)">T5&ndash;T9 v2.0 Frontiers</button>
+      <button class="filter-btn" aria-pressed="false" onclick="filterRows('V3', this)">T10&ndash;T13 v3.0 Frontiers</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('NV', this)">Non-Vacuity</button>
     </div>
     <div class="table-wrap">
@@ -735,7 +736,17 @@ node catalytic-engine.js bench</code></pre>
           <tr data-fam="V2"><td><code>T9a</code></td><td><code>t9a_catalytic_reversible_bijection</code></td><td>Every syntactically valid catalytic register program compiles to a two-sided reversible bijection (classical permutation unitary)</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
           <tr data-fam="V2"><td><code>T9b</code></td><td><code>t9b_quantum_catalytic_phase_kickback</code></td><td>Exact quantum catalytic phase kickback with zero entanglement and mixed-state catalytic density invariance (Buhrman et al., TQC 2025 bridge)</td><td><strong>0 axioms</strong></td></tr>
           <tr data-fam="V2"><td><code>T9c</code></td><td><code>t9c_quantum_clifford_separation</code></td><td>F<sub>2</sub> passive 2-register vs. 3-register Clifford-hierarchy separation (degree-3 C<sup>2</sup>Z impossible at r=2, achievable at r=3 in 3 calls) + zero-ancilla T4 level-2<sup>k</sup> gate C<sup>2<sup>k</sup>&minus;1</sup>Z</td><td>3 standard</td></tr>
-          <tr data-fam="NV"><td><code>NONVAC</code></td><td><code>nonvac_all_hypotheses</code></td><td>Concrete <code>0 &ne; 1</code> witnesses (<code>ModP 2..17</code>, <code>Fin 3 &rarr; ModP 13</code>, <code>GF4</code>, <code>GF9</code>, non-commuting <code>Mat 2 (ModP 7)</code>, <code>pauliZChar</code>, <code>Int</code>; all denominators)</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T10a</code></td><td><code>t10a_char0_two_reg_dichotomy</code></td><td>Exact characteristic-0 two-register dichotomy (literal Vinciguerra Thm. 3.5): for every <code>Char0Field K</code> (incl. <code>RatQ</code> = Q), f &in; RP<sup>pass</sup><sub>K</sub>(2, t) &hArr; &forall; d &ge; 2, &alpha;<sub>d</sub> &ne; 0 &rArr; d &le; t&minus;1</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T10b</code></td><td><code>t10b_pass2k_alg_equiv</code></td><td>Bi-directional K-algebra soundness &amp; completeness via zero-Mathlib <code>FPS (FPS K)</code>: formal cleanliness &hArr; literal clean <code>Pass2KProg.execAlg</code> over every commutative K-algebra</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T10c</code></td><td><code>t10c_char0_two_reg_literal_alg</code></td><td>Direct literal-K-algebra Vinciguerra Theorem 3.5 with zero symbolic intermediates</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T11a</code></td><td><code>t11a_uniform_three_reg_all_t</code></td><td>Uniform infinite all-t three-register passive powering via Bombieri&ndash;Weyl harmonic-number apolarity: x<sup>t</sup> &in; RP<sup>pass</sup><sub>K</sub>(3, t) for EVERY <code>Char0Field K</code> and EVERY t &ge; 5 to infinity</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T11b</code></td><td><code>t11b_three_beats_two_all_t</code></td><td>Partially resolves <code>O1</code>: uniform infinite all-t strict separation D<sup>pass</sup><sub>3,K</sub>(t) &ge; t &gt; t&minus;1 = D<sup>pass</sup><sub>2,K</sub>(t) for EVERY char.-0 field K and EVERY t &ge; 4</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T12a</code></td><td><code>t12a_four_reg_4call_x7_char_ne_2_3</code></td><td>Pure-integer 4-register 4-call program <code>prog4_r4_x7</code> for x<sup>7</sup> with D = 486 = 2&middot;3<sup>5</sup> (valid over F<sub>5</sub> and F<sub>7</sub>, sharpening Vinciguerra Thm. 2.3 and T6b)</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T12b</code></td><td><code>t12b_weighted_simplex_barrier</code></td><td>Universal simplex-centroid weighted-homogeneous degree barrier D &le; (r&minus;1)(t&minus;1) + r = 4 finite-window localization t &le; 12 (4<sup>7</sup> &lt; 7<sup>5</sup> &and; (3t&minus;3)<sup>5</sup> &lt; t<sup>7</sup> for t &ge; 13)</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V3"><td><code>T12c</code></td><td><code>t12c_trotter_optimality_all_r_ge_5</code></td><td>Complete pure-Nat Trotter-bounce optimality classification for ALL r &ge; 5, t &ge; 6: r &in; {3, 4} are the unique register counts improving on log<sub>2r&minus;1</sub> 4 along D(r,t) = (r&minus;1)t &minus; (2r&minus;3)</td><td>3 standard</td></tr>
+          <tr data-fam="V3"><td><code>T13a</code></td><td><code>t13a_noncomm_cook_mertz_diff</code></td><td>General non-commutative Cook&ndash;Mertz finite-difference identity over ANY <code>NCRing M</code> for pairwise-commuting <code>ys</code> and arbitrary non-commuting catalytic <code>u</code></td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V3"><td><code>T13b</code></td><td><code>t13b_true_noncomm_mat_powN_quad</code></td><td>Removes T7c's commuting-catalyst restriction: literal 4-slot passive matrix machine <code>(O, U, W, V)</code> (3m<sup>2</sup> + C(m<sup>2</sup>+1, 2) = O(m<sup>4</sup>) scalars) computing O &larr; O + A<sup>N</sup> in &lt; (104/3)&middot;8<sup>&ell;</sup> accesses for ALL m, N &ge; 1 and arbitrary non-commuting catalysts</td><td>3 standard</td></tr>
+          <tr data-fam="NV"><td><code>NONVAC</code></td><td><code>nonvac_all_hypotheses</code></td><td>Concrete <code>0 &ne; 1</code> witnesses (<code>RatQ</code>, <code>ModP 2..17</code>, <code>Fin 3 &rarr; ModP 13</code>, <code>GF4</code>, <code>GF9</code>, non-commuting <code>Mat 2 (ModP 7)</code> &amp; <code>Mat 2 (ModP 17)</code>, <code>pauliZChar</code>, <code>Int</code>; all denominators)</td><td>3 standard</td></tr>
         </tbody>
       </table>
     </div>
@@ -747,7 +758,7 @@ node catalytic-engine.js bench</code></pre>
   <div class="card">
     <h2>5-Second Axiom &amp; Provenance Verification</h2>
     <details open>
-      <summary>Verbatim <code>lake env lean VerifyAxioms.lean</code> Output (40/40 Declarations)</summary>
+      <summary>Verbatim <code>lake env lean VerifyAxioms.lean</code> Output (50/50 Declarations)</summary>
       <pre><code>'Catalytic.Solution.t1_digit_sum_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t1a_two_access_frobenius_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t1b_f2_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -786,6 +797,16 @@ node catalytic-engine.js bench</code></pre>
 'Catalytic.Solution.t9a_catalytic_reversible_bijection' depends on axioms: [propext, Quot.sound]
 'Catalytic.Solution.t9b_quantum_catalytic_phase_kickback' does not depend on any axioms
 'Catalytic.Solution.t9c_quantum_clifford_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t10a_char0_two_reg_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t10b_pass2k_alg_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t10c_char0_two_reg_literal_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t11a_uniform_three_reg_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t11b_three_beats_two_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t12a_four_reg_4call_x7_char_ne_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t12b_weighted_simplex_barrier' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t12c_trotter_optimality_all_r_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t13a_noncomm_cook_mertz_diff' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t13b_true_noncomm_mat_powN_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.prove_all_catalytic_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.NonVacuity.nonvac_all_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
     </details>

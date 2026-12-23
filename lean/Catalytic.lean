@@ -15,4 +15,8 @@ public import Catalytic.FourRegisterBreakthrough
 public import Catalytic.CharPThreeRegAndBenOrCleve
 public import Catalytic.QuadraticTrotterAndMatrixLift
 public import Catalytic.QuantumCatalyticRegisters
+public import Catalytic.Char0TwoRegister
+public import Catalytic.UniformThreeRegister
+public import Catalytic.FourRegisterSharpening
+public import Catalytic.TrueNoncommMatrixLift
 public import Catalytic.NonVacuity

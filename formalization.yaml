@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: "v0.4"
-release_version: "1.1.0"
+release_version: "3.0.0"
 
 project:
-  name: "Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents in Passive Catalytic Register Programs"
+  name: "Finite-Field & Characteristic-0 Dichotomies, Uniform All-t Three-Register Separation, Sub-0.70 Four-Register Trotter Powering, Non-Commuting Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs"
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization of new results extending Vinciguerra's
     operator analysis of passive-output catalytic register programs
@@ -116,18 +116,33 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 formalization of Theorems 1.1-1.4
-    (including explicit CatOp.usesOnly containment within <= k + 2 designated
-    registers for Theorem 1.4), Corollaries 5.2 (T3h) and algebraic 5.3 (T3i),
-    and literal commutative-ring soundness bridges. The supporting modules also
-    formalize sharp F_4 extension-field separation (T1e, T1es), bi-directional
-    soundness & completeness bridges via zero-Mathlib formal power series
-    FPS (FPS R) (T1sc, T1esc), distinct-operand char-2 collapse (T2b), and
-    concrete 0 != 1 non-vacuity witnesses (Catalytic/NonVacuity.lean). Not
-    formalized in Lean: bit-space streaming
-    accounting in Corollary 5.3, general non-commutative matrix lifting in
-    Corollary 5.4 (tested in exact modular Python arithmetic), uniform
-    D^{pass}_{3,Q}(t) = 2t - 3 for t >= 10, and empirical SAT/LRAT Boolean XAG
+    Complete zero-Mathlib Lean 4.35.0 formalization of Theorems T1-T13 (48
+    exported theorems + prove_all + NonVacuity = 50 audited declarations across
+    23 core module files [21,893 lines] plus 28 standalone Palomar Comparator
+    theorems in PalomarChallenge.lean [415 lines] / PalomarSolution.lean [1,311
+    lines]), including: all-finite-field F_{p^e} characterization & subgroup
+    collapse (T5a-T5c, closing O3), uniform 1/m-Trotter bounce + 4-register
+    6-access x^13 breaking the 0.70 barrier at log_13 6 < 0.6986 + 5-register
+    powering (T6a-T6d, shattering O2), smooth-prime quadratic-shear r=3 family
+    + Tier-1 matrix powering lift mu_13 & all-N R[A] powering (T7a-T7c),
+    positive-characteristic 3-access breakdown D_{3,F_p}^{pass}(3)=infty +
+    weight-k hypercubes + Ben-Or-Cleve 3-register NCRing (T8a-T8c), syntactic
+    reversibility + zero-entanglement quantum catalytic phase kickback &
+    Clifford-hierarchy separation (T9a-T9c), exact characteristic-0 two-register
+    dichotomy & K-algebra FPS completeness (T10a-T10c, literal Vinciguerra
+    Thm. 3.5), uniform infinite all-t three-register separation x^t in RP(3,t)
+    via Bombieri-Weyl harmonic apolarity (T11a-T11b, partially resolving O1),
+    sharpened F_5/F_7 4-call x^7 [D=486] + universal simplex-centroid
+    weighted-homogeneous barrier & complete all-r>=5 Trotter optimality
+    classification proving r in {3,4} are unique improvers (T12a-T12c), and
+    general non-commutative Cook-Mertz finite differences + true
+    non-commuting-catalyst O(m^4)-scalar matrix powering A^N for all m, N >= 1
+    removing T7c's commuting-catalyst restriction (T13a-T13b), alongside
+    concrete 0 != 1 non-vacuity witnesses (incl. RatQ, GF9, ModP 5/7/13/17,
+    non-commuting M_2(F_7) & M_2(F_17), and pauliZChar). Not formalized in
+    Lean: bit-space streaming accounting in Corollary 5.3, uniform slope-2
+    D^{pass}_{r,Q}(2m) >= (r-1)(2m-2)+1 and char-0 upper bounds, Vinciguerra
+    Sec. 6 Q1 (D^{pass}_{r,K}(4) > 2r-1), and empirical SAT/LRAT Boolean XAG
     companion checks.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -167,6 +182,61 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/palomar_comparator.json"
     - declaration: "Catalytic.Palomar.t4_balanced_multilinear_product"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t6b_four_reg_6call_x13"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t6c_four_reg_exponent_shatter"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t7a_three_reg_trotter_x13"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t8a_charP_three_reg_3call_frobenius_sum"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t8c_ben_or_cleve_three_reg_ncring"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t9b_quantum_catalytic_phase_kickback"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t11a_uniform_three_reg_all_t"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t12a_four_reg_4call_x7_char_ne_2_3"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t12b_weighted_simplex_barrier"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t12c_trotter_optimality_all_r_ge_5"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "Catalytic.Palomar.t13a_noncomm_cook_mertz_diff"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]

@@ -228,7 +228,27 @@ structure AddChar (R C : Type u) [CRing R] [CRing C] where
   map_add : ∀ a b : R, toFun (a + b) = toFun a * toFun b
 def applyPermUnitary {S C : Type u} (U_inv : S → S) (ψ : S → C) : S → C := fun s => ψ (U_inv s)
 
-/-! ## 7. Headline Challenge Theorems (`T1`–`T9` and Corollaries) -/
+-- Characteristic-0 fields (`T11a`), weighted-homogeneous partitions (`T12b`), and non-commutative finite differences (`T13a`)
+class FieldK (K : Type u) extends CRing K where
+  inv : K → K
+  mul_inv : ∀ a : K, a ≠ 0 → a * inv a = 1
+  zero_ne_one : (0 : K) ≠ 1
+class Char0Field (K : Type u) extends FieldK K where
+  char_zero : ∀ n : Nat, n ≠ 0 → (CRing.natCast n : K) ≠ 0
+def wPart : List Nat → Nat → Nat
+  | [], _ => 1
+  | d :: rest, D => if d = 0 then 0 else sumNat (D / d + 1) (fun l => wPart rest (D - l * d))
+def wPartTarget (ds : List Nat) (D : Nat) : Nat := sumNat (D + 1) (fun k => wPart ds k)
+def NCRing.natCast {M : Type u} [NCRing M] : Nat → M
+  | 0 => 0 | n + 1 => NCRing.natCast n + 1
+def NCRing.pow {M : Type u} [NCRing M] (a : M) : Nat → M
+  | 0 => 1 | n + 1 => NCRing.pow a n * a
+def listProdNC {M : Type u} [NCRing M] : List M → M
+  | [] => 1 | a :: rest => a * listProdNC rest
+def multiDiffNC {M : Type u} [NCRing M] : List M → (M → M) → M → M
+  | [], f, u => f u | y :: rest, f, u => multiDiffNC rest f (u + y) + -(multiDiffNC rest f u)
+
+/-! ## 7. Headline Challenge Theorems (`T1`–`T13` and Corollaries) -/
 /-- T1: Exact base-`p` digit-sum dichotomy for `RP^{pass}_{𝔽_p}(2, t)`. -/
 theorem t1_digit_sum_dichotomy :
     ∀ (p t : Nat), IsPrime p → 1 ≤ t → ∀ (f : List Nat),
@@ -364,6 +384,32 @@ theorem t9b_quantum_catalytic_phase_kickback :
       ∀ (ψ_cat : W → C) (o : R) (w : W),
         applyPermUnitary U_inv (fun p => χ.toFun (-p.1) * ψ_cat p.2) (o, w) =
           χ.toFun f * (χ.toFun (-o) * ψ_cat w) := by sorry
+/-- T11a: Uniform infinite all-`t` 3-register passive powering `x^t ∈ RP^{pass}_K(3, t)` for EVERY `Char0Field K` and `t ≥ 5`. -/
+theorem t11a_uniform_three_reg_all_t :
+    ∀ (K : Type) [Char0Field K] (t : Nat), 5 ≤ t →
+      ∃ prog : List (Pass3InstrR K), Pass3Prog.accesses prog = t ∧
+        ∀ x o u v : K, Pass3Prog.exec x prog (o, u, v) = (o + CRing.pow x t, u, v) := by sorry
+/-- T12a: Pure-integer 4-register 4-call `x^7` with `D = 486 = 2 * 3^5` (valid over `𝔽_5` and `𝔽_7`, sharpening Vinciguerra Thm. 2.3). -/
+theorem t12a_four_reg_4call_x7_char_ne_2_3 :
+    ∀ (R : Type) [CRing R] (inv486 : R), inv486 * CRing.intCast 486 = 1 →
+      ∃ prog : List (Pass4FullInstrR R), Pass4FullProg.accesses prog = 4 ∧
+        ∀ x o y1 y2 y3 : R, Pass4FullProg.exec x prog (o, y1, y2, y3) = (o + CRing.pow x 7, y1, y2, y3) := by sorry
+/-- T12b: Universal simplex-centroid weighted-homogeneous degree barrier and `r = 4` finite-window localization `t ≤ 12`. -/
+theorem t12b_weighted_simplex_barrier :
+    (∀ (ds : List Nat), (∀ x ∈ ds, 0 < x) → ∀ (t D : Nat), 1 ≤ t →
+      wPartTarget ds D ≤ t * wPart ds D → D ≤ (ds.length + 1) * (t - 1)) ∧
+    (4 ^ 7 < 7 ^ 5 ∧ ∀ (d1 d2 t D : Nat), 0 < d1 → 0 < d2 → 13 ≤ t →
+      wPartTarget [d1, d2] D ≤ t * wPart [d1, d2] D → D ≤ 3 * t - 3 ∧ D ^ 5 < t ^ 7) := by sorry
+/-- T12c: Pure-`Nat` Trotter-bounce optimality classification for ALL `r ≥ 5, t ≥ 6` (`r ∈ {3, 4}` are unique improvers). -/
+theorem t12c_trotter_optimality_all_r_ge_5 :
+    ∀ (r t : Nat), 5 ≤ r → 6 ≤ t →
+      ∃ p q : Nat, 0 < q ∧ 4 ^ p < t ^ q ∧ ((r - 1) * t - (2 * r - 3)) ^ q < (2 * r - 1) ^ p := by sorry
+/-- T13a: General non-commutative Cook–Mertz finite-difference identity over ANY `NCRing M` and arbitrary non-commuting catalyst `u`. -/
+theorem t13a_noncomm_cook_mertz_diff :
+    ∀ (M : Type) [NCRing M] (ys : List M), (∀ a ∈ ys, ∀ b ∈ ys, a * b = b * a) →
+      ∀ u : M,
+        (∀ m : Nat, m < ys.length → multiDiffNC ys (fun z => NCRing.pow z m) u = 0) ∧
+        multiDiffNC ys (fun z => NCRing.pow z ys.length) u = NCRing.natCast (fact ys.length) * listProdNC ys := by sorry
 
 end
 end Catalytic.Palomar

@@ -24,7 +24,12 @@
     "Catalytic.Palomar.t7a_three_reg_trotter_x13",
     "Catalytic.Palomar.t8a_charP_three_reg_3call_frobenius_sum",
     "Catalytic.Palomar.t8c_ben_or_cleve_three_reg_ncring",
-    "Catalytic.Palomar.t9b_quantum_catalytic_phase_kickback"
+    "Catalytic.Palomar.t9b_quantum_catalytic_phase_kickback",
+    "Catalytic.Palomar.t11a_uniform_three_reg_all_t",
+    "Catalytic.Palomar.t12a_four_reg_4call_x7_char_ne_2_3",
+    "Catalytic.Palomar.t12b_weighted_simplex_barrier",
+    "Catalytic.Palomar.t12c_trotter_optimality_all_r_ge_5",
+    "Catalytic.Palomar.t13a_noncomm_cook_mertz_diff"
   ],
   "definition_names": [],
   "permitted_axioms": [

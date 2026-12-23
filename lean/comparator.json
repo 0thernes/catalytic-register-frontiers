@@ -40,6 +40,16 @@
     "Catalytic.Solution.t9a_catalytic_reversible_bijection",
     "Catalytic.Solution.t9b_quantum_catalytic_phase_kickback",
     "Catalytic.Solution.t9c_quantum_clifford_separation",
+    "Catalytic.Solution.t10a_char0_two_reg_dichotomy",
+    "Catalytic.Solution.t10b_pass2k_alg_equiv",
+    "Catalytic.Solution.t10c_char0_two_reg_literal_alg",
+    "Catalytic.Solution.t11a_uniform_three_reg_all_t",
+    "Catalytic.Solution.t11b_three_beats_two_all_t",
+    "Catalytic.Solution.t12a_four_reg_4call_x7_char_ne_2_3",
+    "Catalytic.Solution.t12b_weighted_simplex_barrier",
+    "Catalytic.Solution.t12c_trotter_optimality_all_r_ge_5",
+    "Catalytic.Solution.t13a_noncomm_cook_mertz_diff",
+    "Catalytic.Solution.t13b_true_noncomm_mat_powN_quad",
     "Catalytic.Solution.prove_all_catalytic_theorems"
   ],
   "definition_names": [
@@ -80,7 +90,17 @@
     "Catalytic.Challenge.T8c_BenOrCleveThreeRegNCRing",
     "Catalytic.Challenge.T9a_CatalyticReversibleBijection",
     "Catalytic.Challenge.T9b_QuantumCatalyticPhaseKickback",
-    "Catalytic.Challenge.T9c_QuantumCliffordHierarchySeparation"
+    "Catalytic.Challenge.T9c_QuantumCliffordHierarchySeparation",
+    "Catalytic.Challenge.T10a_Char0TwoRegDichotomy",
+    "Catalytic.Challenge.T10b_Pass2KAlgEquiv",
+    "Catalytic.Challenge.T10c_Char0TwoRegLiteralAlg",
+    "Catalytic.Challenge.T11a_UniformThreeRegAllT",
+    "Catalytic.Challenge.T11b_ThreeBeatsTwoAllT",
+    "Catalytic.Challenge.T12a_FourReg4CallX7CharNe23",
+    "Catalytic.Challenge.T12b_WeightedSimplexBarrier",
+    "Catalytic.Challenge.T12c_TrotterOptimalityAllRGe5",
+    "Catalytic.Challenge.T13a_NoncommCookMertzDiff",
+    "Catalytic.Challenge.T13b_TrueNoncommMatPowNQuad"
   ],
   "permitted_axioms": [
     "propext",

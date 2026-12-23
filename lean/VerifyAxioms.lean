@@ -50,5 +50,15 @@ No unproven placeholders, no compiler-trusted reduction, and no custom axioms ar
 #print axioms Catalytic.Solution.t9a_catalytic_reversible_bijection
 #print axioms Catalytic.Solution.t9b_quantum_catalytic_phase_kickback
 #print axioms Catalytic.Solution.t9c_quantum_clifford_separation
+#print axioms Catalytic.Solution.t10a_char0_two_reg_dichotomy
+#print axioms Catalytic.Solution.t10b_pass2k_alg_equiv
+#print axioms Catalytic.Solution.t10c_char0_two_reg_literal_alg
+#print axioms Catalytic.Solution.t11a_uniform_three_reg_all_t
+#print axioms Catalytic.Solution.t11b_three_beats_two_all_t
+#print axioms Catalytic.Solution.t12a_four_reg_4call_x7_char_ne_2_3
+#print axioms Catalytic.Solution.t12b_weighted_simplex_barrier
+#print axioms Catalytic.Solution.t12c_trotter_optimality_all_r_ge_5
+#print axioms Catalytic.Solution.t13a_noncomm_cook_mertz_diff
+#print axioms Catalytic.Solution.t13b_true_noncomm_mat_powN_quad
 #print axioms Catalytic.Solution.prove_all_catalytic_theorems
 #print axioms Catalytic.NonVacuity.nonvac_all_hypotheses

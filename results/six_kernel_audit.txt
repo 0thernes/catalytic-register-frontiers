@@ -1,20 +1,20 @@
 # Multi-Kernel Lean 4.35.0 Clean-Room Verification Audit (5 Distinct Implementations / 6 Completed Runs)
 Date: 2026-12-23
-Version: v2.0.0
+Version: v3.0.0
 Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib, zero external Lake dependencies)
 Core Linters: autoImplicit=false, relaxedAutoImplicit=false, linter.unusedVariables=true, linter.deprecated=true
-Forbidden-token scan: 0 forbidden tokens across all 20 proof/solution .lean modules (19 core modules: 14,160 lines, max 1,511 lines [Pass2Soundness.lean]; PalomarSolution.lean: 1,068 lines; standalone zero-import PalomarChallenge.lean: 369 lines with Comparator placeholder sorries only; 21 files / 15,597 lines total)
+Forbidden-token scan: 0 forbidden tokens across all 24 proof/solution .lean modules (23 core modules: 21,893 lines, max 2,363 lines [TrueNoncommMatrixLift.lean]; PalomarSolution.lean: 1,311 lines; standalone zero-import PalomarChallenge.lean: 415 lines with Comparator placeholder sorries only; 25 files / 23,619 lines total)
 Targets exported:
-- Solution: Catalytic.Solution.prove_all_catalytic_theorems (38 theorems: T1, T1a-T1e, T1s, T1es, T1sc, T1esc, T2, T2b, T3a-T3i, T4, T5a-T5c, T6a-T6d, T7a-T7c, T8a-T8c, T9a-T9c), Catalytic.NonVacuity.nonvac_all_hypotheses (incl. GF9, ModP 7/13/17 inverses, non-commuting Mat 2 (ModP 7) witness A*B != B*A, and pauliZChar) -> 4,829 declarations (con-leche/con-ron) / 5,193 declarations incl. internal kernel decls (nanoda_bin)
-- PalomarSolution: all 23 standalone Palomar Comparator theorems (Catalytic.Palomar.*: T1-T4 + T6b, T6c, T7a, T8a, T8c, T9b) -> 3,779 declarations (con-leche/con-ron) / 4,131 declarations (nanoda_bin)
+- Solution: Catalytic.Solution.prove_all_catalytic_theorems (48 theorems: T1, T1a-T1e, T1s, T1es, T1sc, T1esc, T2, T2b, T3a-T3i, T4, T5a-T5c, T6a-T6d, T7a-T7c, T8a-T8c, T9a-T9c, T10a-T10c, T11a-T11b, T12a-T12c, T13a-T13b), Catalytic.NonVacuity.nonvac_all_hypotheses (incl. RatQ, GF9, ModP 5/7/13/17 inverses, non-commuting Mat 2 (ModP 7) & Mat 2 (ModP 17) witnesses A*U != U*A, and pauliZChar) -> 6,171 declarations (con-leche/con-ron) / 6,580 declarations incl. internal kernel decls (nanoda_bin)
+- PalomarSolution: all 28 standalone Palomar Comparator theorems (Catalytic.Palomar.*: T1-T4 + T6b, T6c, T7a, T8a, T8c, T9b, T11a, T12a, T12b, T12c, T13a) -> 4,594 declarations (con-leche/con-ron) / 4,969 declarations (nanoda_bin)
 
 Completed locally reproducible kernel checks (5 distinct kernel implementations across 6 runs):
-1. lean v4.35.0 (clean lake build + VerifyAxioms.lean): PASS (24/24 default jobs, 0 warnings, 40/40 single-line decls strictly within [propext, Classical.choice, Quot.sound]; t3e & t9b 0 axioms; t3f, t4, t6a, t6c, t8c, t9a 0 Classical.choice)
+1. lean v4.35.0 (clean lake build + VerifyAxioms.lean): PASS (28/28 default jobs, 0 warnings, 50/50 single-line decls strictly within [propext, Classical.choice, Quot.sound]; t3e & t9b 0 axioms; t3f, t4, t6a, t6c, t8c, t9a, t12b, t13a 0 Classical.choice)
 2. leanchecker --fresh (C++ external .olean replayer — standard + fresh imported check): PASS on Solution and PalomarSolution (exit 0)
 3. leanchecker-paranoid (C++ external .olean replayer — paranoid mode; same implementation family as #2): PASS on Solution and PalomarSolution (exit 0)
-4. con-leche --verified (verified Lean-in-Lean kernel): PASS (exit 0) -- accepted 4,829 declarations (Solution) and 3,779 declarations (PalomarSolution)
-5. con-ron --verified (verified Aeneas Rust kernel): PASS (exit 0) -- accepted 4,829 declarations (Solution) and 3,779 declarations (PalomarSolution)
-6. nanoda_bin 0.4.19 (independent Rust kernel, unpermitted_axiom_hard_error=true): PASS (exit 0) -- checked 5,193 declarations (Solution) and 4,131 declarations (PalomarSolution), 0 typechecker errors, 0 unpermitted axioms
+4. con-leche --verified (verified Lean-in-Lean kernel): PASS (exit 0) -- accepted 6,171 declarations (Solution) and 4,594 declarations (PalomarSolution)
+5. con-ron --verified (verified Aeneas Rust kernel): PASS (exit 0) -- accepted 6,171 declarations (Solution) and 4,594 declarations (PalomarSolution)
+6. nanoda_bin 0.4.19 (independent Rust kernel, unpermitted_axiom_hard_error=true): PASS (exit 0) -- checked 6,580 declarations (Solution) and 4,969 declarations (PalomarSolution), 0 typechecker errors, 0 unpermitted axioms
 
 Upstream Windows tooling limitations (explicitly excluded from completed local kernel count above):
 - `lean4lean.exe` (bundled in `leanprover--lean4---v4.35.0` Windows toolchain): FAILED locally — classified as an upstream `problem`; running `lake env lean4lean Solution` (and even `lake env lean4lean Init`) exits with `failed to read file '...olean', incompatible header` due to an upstream `.olean` header-version mismatch in the Windows bundle. Accordingly, `lean4lean` is NOT counted among the 5 completed locally reproducible kernel implementations above.

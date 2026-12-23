@@ -2,8 +2,8 @@
 cff-version: 1.2.0
 message: "If you use this formalization, computational suite, or white paper, please cite it as below."
 type: software
-title: "Finite-Field Dichotomies, Sub-0.70 Four-Register Trotter Powering, Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs"
-version: 2.0.0
+title: "Finite-Field & Characteristic-0 Dichotomies, Uniform All-t Three-Register Separation, Sub-0.70 Four-Register Trotter Powering, Non-Commuting Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs"
+version: 3.0.0
 doi: "10.5281/zenodo.24517198"
 identifiers:
   - type: doi

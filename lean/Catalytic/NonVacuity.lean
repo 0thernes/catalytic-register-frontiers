@@ -15,6 +15,10 @@ public import Catalytic.FourRegisterBreakthrough
 public import Catalytic.CharPThreeRegAndBenOrCleve
 public import Catalytic.QuadraticTrotterAndMatrixLift
 public import Catalytic.QuantumCatalyticRegisters
+public import Catalytic.Char0TwoRegister
+public import Catalytic.UniformThreeRegister
+public import Catalytic.FourRegisterSharpening
+public import Catalytic.TrueNoncommMatrixLift
 
 /-!
 # Non-Vacuity Witnesses and Adversarial Sanity Checks
@@ -302,11 +306,67 @@ theorem nonvac_v2_witnesses :
     rw [hAB, hBA] at h00
     exact ModP.zero_ne_one 7 (by decide) h00.symm
 
-/-- Master non-vacuity witness bundling all theorem families (`T1`–`T9`, including `Pass2Soundness`
+/-- **Non-Vacuity Witness for T10–T13 (`v3.0.0` Frontiers):**
+Concrete non-trivial (`0 ≠ 1`) witnesses satisfying EVERY hypothesis bundle of Theorems `T10`–`T13`:
+  * `T10` & `T11`: concrete `RatQ` (`ℚ`, `0 ≠ 1`) satisfying `[Char0Field RatQ]`, with sharp
+    `InRPPass2K RatQ 5 (monomialK 4)`, `¬ InRPPass2K RatQ 5 (monomialK 5)`, and `uniformProg3 RatQ 5`
+    achieving `accesses = 5` and cleanly computing `x^5`,
+  * `T12a`: `486 = 2 * 3^5` invertible in BOTH `ModP 5` (`inv = 1`) and `ModP 7` (`inv = 5`),
+  * `T12b`: concrete weighted-homogeneous witness `wPartTarget [2, 3] 13 ≤ 6 * wPart [2, 3] 13`,
+  * `T13a` & `T13b`: concrete `ModP 17` (`0 ≠ 1`) with `invD8 = 3`, `invFact13 = 6`, `invFactLen = 9`
+    at `N = 20` (`ℓ = 1`) AND genuine non-commuting catalytic matrix pair `A * U ≠ U * A` in `Mat 2 (ModP 17)`. -/
+theorem nonvac_v3_witnesses :
+    ((0 : RatQ) ≠ (1 : RatQ)) ∧
+    InRPPass2K RatQ 5 (monomialK 4) ∧
+    ¬ InRPPass2K RatQ 5 (monomialK 5) ∧
+    Pass3Prog.accesses (uniformProg3 RatQ 5) = 5 ∧
+    (∃ inv5 : ModP 5 (by decide), (0 : ModP 5 (by decide)) ≠ 1 ∧ inv5 * CRing.intCast 486 = 1) ∧
+    (∃ inv7 : ModP 7 (by decide), (0 : ModP 7 (by decide)) ≠ 1 ∧ inv7 * CRing.intCast 486 = 1) ∧
+    (wPartTarget [2, 3] 13 ≤ 6 * wPart [2, 3] 13) ∧
+    (∃ (invD8 invF13 invF2 : ModP 17 (by decide)),
+      (0 : ModP 17 (by decide)) ≠ 1 ∧
+      invD8 * CRing.intCast 17705420793446400000000 = 1 ∧
+      invF13 * CRing.natCast (fact 13) = 1 ∧
+      invF2 * CRing.natCast (fact (baseDigits 13 (by decide) 20).length) = 1) ∧
+    (∃ A U : Mat 2 (ModP 17 (by decide)), A * U ≠ U * A) := by
+  have hlen13 : (baseDigits 13 (by decide) 20).length = 2 := by
+    unfold baseDigits; simp; unfold baseDigits; simp
+  refine ⟨FieldK.zero_ne_one (K := RatQ), ?_, ?_, (uniform_three_reg_all_t (K := RatQ) 5 (by decide)).1,
+          ?_, ?_, by decide, ?_, ?_⟩
+  · exact (rp_pass_two_char0_monomial_iff (K := RatQ) 4 5 (by decide) (by decide)).2 (by decide)
+  · intro h
+    have := (rp_pass_two_char0_monomial_iff (K := RatQ) 5 5 (by decide) (by decide)).1 h
+    omega
+  · exact ⟨⟨1, by decide⟩, ModP.zero_ne_one 5 (by decide),
+      ModP.mul_intCast_lit_eq_one ⟨1, by decide⟩ 486 486 rfl (by decide)⟩
+  · exact ⟨⟨5, by decide⟩, ModP.zero_ne_one 7 (by decide),
+      ModP.mul_intCast_lit_eq_one ⟨5, by decide⟩ 486 486 rfl (by decide)⟩
+  · refine ⟨⟨3, by decide⟩, ⟨6, by decide⟩, ⟨9, by decide⟩, ModP.zero_ne_one 17 (by decide), ?_, ?_, ?_⟩
+    · exact ModP.mul_intCast_lit_eq_one ⟨3, by decide⟩
+        17705420793446400000000 17705420793446400000000 rfl (by decide)
+    · exact ModP.mul_natCast_eq_one ⟨6, by decide⟩ (fact 13) (by decide)
+    · rw [hlen13]
+      exact ModP.mul_natCast_eq_one ⟨9, by decide⟩ (fact 2) (by decide)
+  · let A : Mat 2 (ModP 17 (by decide)) :=
+      fun i j => if i.val = 0 ∧ j.val = 1 then 1 else 0
+    let U : Mat 2 (ModP 17 (by decide)) :=
+      fun i j => if i.val = 1 ∧ j.val = 0 then 1 else 0
+    refine ⟨A, U, fun h => ?_⟩
+    have h00 := congrFun (congrFun h ⟨0, by decide⟩) ⟨0, by decide⟩
+    have hAU : (A * U) ⟨0, by decide⟩ ⟨0, by decide⟩ = 1 := by
+      change sumR 2 (fun k => if hk : k < 2 then A ⟨0, by decide⟩ ⟨k, hk⟩ * U ⟨k, hk⟩ ⟨0, by decide⟩ else 0) = 1
+      simp [sumR, A, U, CRing.zero_add]
+    have hUA : (U * A) ⟨0, by decide⟩ ⟨0, by decide⟩ = 0 := by
+      change sumR 2 (fun k => if hk : k < 2 then U ⟨0, by decide⟩ ⟨k, hk⟩ * A ⟨k, hk⟩ ⟨0, by decide⟩ else 0) = 0
+      simp [sumR, A, U]
+    rw [hAU, hUA] at h00
+    exact ModP.zero_ne_one 17 (by decide) h00.symm
+
+/-- Master non-vacuity witness bundling all theorem families (`T1`–`T13`, including `Pass2Soundness`
 char-`p`/`GF4` hom witnesses and bivariate `FPS (FPS _)` witnesses for `T1sc`/`T1esc`, `GF4` for
 `T1e`, `D9` for `T3g`, 4-register powering for `T3h`, concrete product-ring `Fin 3 → 𝔽_13`
-streaming frequency moments for `T3i`, and all `v2.0.0` witnesses `T5`–`T9` incl. non-commuting
-`Mat 2 (ModP 7)`). -/
+streaming frequency moments for `T3i`, all `v2.0.0` witnesses `T5`–`T9`, and all `v3.0.0` witnesses
+`T10`–`T13` incl. `RatQ`, `ModP 5/7` for `486`, and non-commuting `Mat 2 (ModP 17)`). -/
 theorem nonvac_all_hypotheses :
     (IsPrime 2 ∧ IsPrime 3 ∧ IsPrime 5 ∧ IsPrime 7 ∧
       InRPPass2 2 2 (monomial 4) ∧ ¬ InRPPass2 2 10 (monomial 3) ∧
@@ -355,13 +415,26 @@ theorem nonvac_all_hypotheses :
         invD8t * CRing.intCast 17705420793446400000000 = 1 ∧
         inv46 * CRing.intCast 201553920000000000 = 1) ∧
       (∃ A B : Mat 2 (ModP 7 (by decide)), A * B ≠ B * A) ∧
-      (pauliZChar.toFun 0 ≠ pauliZChar.toFun 1)) := by
+      (pauliZChar.toFun 0 ≠ pauliZChar.toFun 1)) ∧
+    (((0 : RatQ) ≠ (1 : RatQ)) ∧
+      InRPPass2K RatQ 5 (monomialK 4) ∧
+      ¬ InRPPass2K RatQ 5 (monomialK 5) ∧
+      Pass3Prog.accesses (uniformProg3 RatQ 5) = 5 ∧
+      (∃ inv5 : ModP 5 (by decide), (0 : ModP 5 (by decide)) ≠ 1 ∧ inv5 * CRing.intCast 486 = 1) ∧
+      (∃ inv7 : ModP 7 (by decide), (0 : ModP 7 (by decide)) ≠ 1 ∧ inv7 * CRing.intCast 486 = 1) ∧
+      (wPartTarget [2, 3] 13 ≤ 6 * wPart [2, 3] 13) ∧
+      (∃ (invD8 invF13 invF2 : ModP 17 (by decide)),
+        (0 : ModP 17 (by decide)) ≠ 1 ∧
+        invD8 * CRing.intCast 17705420793446400000000 = 1 ∧
+        invF13 * CRing.natCast (fact 13) = 1 ∧
+        invF2 * CRing.natCast (fact (baseDigits 13 (by decide) 20).length) = 1) ∧
+      (∃ A U : Mat 2 (ModP 17 (by decide)), A * U ≠ U * A)) := by
   rcases nonvac_T3_witnesses with ⟨⟨i5, _, h5⟩, ⟨i6, _, h6⟩, ⟨i7, _, h7⟩, ⟨i8, _, h8⟩, ⟨i9, _, h9⟩⟩
   rcases nonvac_T3h_witnesses.1 with ⟨iD8, i12, i2, _, hD8, h12, h2⟩
   exact ⟨nonvac_T1_witnesses, ModP.natCast_p_eq_zero 5 (by decide), GF4.one_ne_zero,
     nonvac_T1sc_witness, nonvac_T1esc_witness, nonvac_T2_witness.1,
     ⟨i5, h5⟩, ⟨i6, h6⟩, ⟨i7, h7⟩, ⟨i8, h8⟩, ⟨i9, h9⟩, ⟨iD8, i12, i2, hD8, h12, h2⟩,
-    nonvac_T3i_witness, nonvac_T4_witness.1, nonvac_v2_witnesses⟩
+    nonvac_T3i_witness, nonvac_T4_witness.1, nonvac_v2_witnesses, nonvac_v3_witnesses⟩
 
 end
 

@@ -5,7 +5,7 @@ public import Challenge
 public import Catalytic
 
 /-!
-# Verified Solutions to All 38 Formalized Theorems (`T1`–`T9`, Corollaries, Bridges, and `v2.0.0` Frontiers)
+# Verified Solutions to All 48 Formalized Theorems (`T1`–`T13`, Corollaries, Bridges, and `v2.0.0`/`v3.0.0` Frontiers)
 
 All proofs are kernel-checked in pure Lean 4.35.0 with zero external dependencies and only the three standard Lean axioms.
 -/
@@ -161,7 +161,41 @@ public theorem t9b_quantum_catalytic_phase_kickback : T9b_QuantumCatalyticPhaseK
 public theorem t9c_quantum_clifford_separation : T9c_QuantumCliffordHierarchySeparation :=
   quantum_clifford_hierarchy_catalytic_separation
 
-/-- Single master conjunction bundling all 38 verified theorems for one-shot external kernel export. -/
+public theorem t10a_char0_two_reg_dichotomy : T10a_Char0TwoRegDichotomy :=
+  fun K _ t ht f => rp_pass_two_char0_iff (K := K) t ht f
+
+public theorem t10b_pass2k_alg_equiv : T10b_Pass2KAlgEquiv :=
+  fun K _ prog f => pass2k_clean_iff_alg_exec (K := K) prog f
+
+public theorem t10c_char0_two_reg_literal_alg : T10c_Char0TwoRegLiteralAlg :=
+  fun K _ t ht f => rp_pass_two_char0_literal_alg_iff (K := K) t ht f
+
+public theorem t11a_uniform_three_reg_all_t : T11a_UniformThreeRegAllT :=
+  fun K _ t ht => uniform_three_reg_all_t (K := K) t ht
+
+public theorem t11b_three_beats_two_all_t : T11b_ThreeBeatsTwoAllT :=
+  fun K _ t ht => three_beats_two_all_t (K := K) t ht
+
+public theorem t12a_four_reg_4call_x7_char_ne_2_3 : T12a_FourReg4CallX7CharNe23 :=
+  fun R _ inv486 hinv => four_reg_4call_x7_char_ne_2_3 (R := R) inv486 hinv
+
+public theorem t12b_weighted_simplex_barrier : T12b_WeightedSimplexBarrier :=
+  ⟨fun ds hpos t D ht hdim => weighted_dimension_degree_ceiling ds hpos t D ht hdim,
+   r4_weighted_dimension_barrier⟩
+
+public theorem t12c_trotter_optimality_all_r_ge_5 : T12c_TrotterOptimalityAllRGe5 :=
+  fun r t hr ht => trotter_bounce_all_r_ge_5_optimal_at_4 r t hr ht
+
+public theorem t13a_noncomm_cook_mertz_diff : T13a_NoncommCookMertzDiff :=
+  fun M _ ys hcomm u =>
+    ⟨fun m hm => multiDiffNC_pow_zero (M := M) m ys hm u,
+     multiDiffNC_pow (M := M) ys hcomm u⟩
+
+public theorem t13b_true_noncomm_mat_powN_quad : T13b_TrueNoncommMatPowNQuad :=
+  fun m hm R _ N hN invD8 invF13 invFL hD8 hF13 hFL =>
+    true_noncomm_mat_powN_quad (m := m) hm (R := R) N hN invD8 invF13 invFL hD8 hF13 hFL
+
+/-- Single master conjunction bundling all 48 verified theorems for one-shot external kernel export. -/
 public theorem prove_all_catalytic_theorems :
     T1_DigitSumDichotomy ∧
     T1a_TwoAccessFrobeniusCollapse ∧
@@ -200,7 +234,17 @@ public theorem prove_all_catalytic_theorems :
     T8c_BenOrCleveThreeRegNCRing ∧
     T9a_CatalyticReversibleBijection ∧
     T9b_QuantumCatalyticPhaseKickback ∧
-    T9c_QuantumCliffordHierarchySeparation :=
+    T9c_QuantumCliffordHierarchySeparation ∧
+    T10a_Char0TwoRegDichotomy ∧
+    T10b_Pass2KAlgEquiv ∧
+    T10c_Char0TwoRegLiteralAlg ∧
+    T11a_UniformThreeRegAllT ∧
+    T11b_ThreeBeatsTwoAllT ∧
+    T12a_FourReg4CallX7CharNe23 ∧
+    T12b_WeightedSimplexBarrier ∧
+    T12c_TrotterOptimalityAllRGe5 ∧
+    T13a_NoncommCookMertzDiff ∧
+    T13b_TrueNoncommMatPowNQuad :=
   ⟨t1_digit_sum_dichotomy,
    t1a_two_access_frobenius_collapse,
    t1b_f2_saturation,
@@ -238,6 +282,16 @@ public theorem prove_all_catalytic_theorems :
    t8c_ben_or_cleve_three_reg_ncring,
    t9a_catalytic_reversible_bijection,
    t9b_quantum_catalytic_phase_kickback,
-   t9c_quantum_clifford_separation⟩
+   t9c_quantum_clifford_separation,
+   t10a_char0_two_reg_dichotomy,
+   t10b_pass2k_alg_equiv,
+   t10c_char0_two_reg_literal_alg,
+   t11a_uniform_three_reg_all_t,
+   t11b_three_beats_two_all_t,
+   t12a_four_reg_4call_x7_char_ne_2_3,
+   t12b_weighted_simplex_barrier,
+   t12c_trotter_optimality_all_r_ge_5,
+   t13a_noncomm_cook_mertz_diff,
+   t13b_true_noncomm_mat_powN_quad⟩
 
 end Catalytic.Solution
