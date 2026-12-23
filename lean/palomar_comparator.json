@@ -18,7 +18,13 @@
     "Catalytic.Palomar.t3g_three_reg_9call_x15",
     "Catalytic.Palomar.t3h_four_reg_powering",
     "Catalytic.Palomar.t3i_streaming_frequency_moment",
-    "Catalytic.Palomar.t4_balanced_multilinear_product"
+    "Catalytic.Palomar.t4_balanced_multilinear_product",
+    "Catalytic.Palomar.t6b_four_reg_6call_x13",
+    "Catalytic.Palomar.t6c_four_reg_exponent_shatter",
+    "Catalytic.Palomar.t7a_three_reg_trotter_x13",
+    "Catalytic.Palomar.t8a_charP_three_reg_3call_frobenius_sum",
+    "Catalytic.Palomar.t8c_ben_or_cleve_three_reg_ncring",
+    "Catalytic.Palomar.t9b_quantum_catalytic_phase_kickback"
   ],
   "definition_names": [],
   "permitted_axioms": [

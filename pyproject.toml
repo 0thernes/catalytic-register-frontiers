@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 [project]
 name = "catalytic-register-frontiers"
-version = "1.1.0"
-description = "Zero-Mathlib Lean 4.35 formalization and exact-arithmetic verification of prime-field digit-sum dichotomy and improved 3-register powering exponents in passive catalytic register programs."
+version = "2.0.0"
+description = "Zero-Mathlib Lean 4.35 formalization (38 theorems, 5 kernels / 6 runs) and exact-arithmetic verification of finite-field dichotomies, sub-0.70 four-register Trotter powering, Tier-1 matrix lifts, char-p 3-access breakdown, and quantum catalytic register unitaries."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "Apache-2.0" }

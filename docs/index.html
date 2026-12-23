@@ -659,7 +659,7 @@ node catalytic-engine.js bench</code></pre>
           <!-- Layer 4: Palomar Contract & Verification -->
           <rect x="836" y="98" width="224" height="56" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
           <text x="948" y="122" text-anchor="middle" fill="#fef08a" font-weight="700">Challenge.lean</text>
-          <text x="948" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10.5">22 Public Prop Specifications</text>
+          <text x="948" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10.5">38 Public Prop Specifications</text>
 
           <rect x="836" y="188" width="224" height="56" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
           <text x="948" y="212" text-anchor="middle" fill="#f8fafc" font-weight="700">Solution.lean</text>
@@ -685,11 +685,12 @@ node catalytic-engine.js bench</code></pre>
   <div class="card">
     <h2>Tier-1 Machine-Checked Theorems &amp; Witnesses</h2>
     <div class="filter-bar" role="group" aria-label="Filter theorems by family">
-      <button class="filter-btn active" aria-pressed="true" onclick="filterRows('all', this)">All (23)</button>
+      <button class="filter-btn active" aria-pressed="true" onclick="filterRows('all', this)">All (39)</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T1', this)">T1 Prime/Ext Dichotomy</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T2', this)">T2 Bilinear Frobenius</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T3', this)">T3 3-Reg Powering</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('T4', this)">T4 Balanced Product</button>
+      <button class="filter-btn" aria-pressed="false" onclick="filterRows('V2', this)">T5&ndash;T9 v2.0 Frontiers</button>
       <button class="filter-btn" aria-pressed="false" onclick="filterRows('NV', this)">Non-Vacuity</button>
     </div>
     <div class="table-wrap">
@@ -718,7 +719,23 @@ node catalytic-engine.js bench</code></pre>
           <tr data-fam="T3"><td><code>T3h</code></td><td><code>t3h_four_reg_powering</code></td><td>4-register passive powering for every N &ge; 1 over rings where the stated constants are invertible: &lt; (104/3)N<sup>log<sub>13</sub> 8</sup> (prog8_x13) and &lt; (70/3)N<sup>log<sub>7</sub> 5</sup> (prog5_x7); improves the exponent of Vinciguerra Cor. 4.3.1 at four registers, the new bound being smaller only for N above about 52,000 (base-7: about 90)</td><td>3 standard</td></tr>
           <tr data-fam="T3"><td><code>T3i</code></td><td><code>t3i_streaming_frequency_moment</code></td><td><code>T3h</code> in the product ring (Fin n &rarr; R): coordinatewise powers f<sub>i</sub><sup>D</sup> and their sum &sum; f<sub>i</sub><sup>D</sup> in &lt; (104/3)D<sup>log<sub>13</sub> 8</sup> input accesses; no stream, update model or space bound in the statement</td><td>3 standard</td></tr>
           <tr data-fam="T4"><td><code>T4</code></td><td><code>t4_balanced_multilinear_product</code></td><td>Zero-workspace balanced product x<sub>0</sub>&cdots;x<sub>d&minus;1</sub> with explicit <code>CatOp.usesOnly</code> &le; k+2 designated regs, (7d<sup>2</sup>&minus;4)/3 ops; classical four-step clean-product recursion (see Ben-Or and Cleve 1992), no lower bound</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
-          <tr data-fam="NV"><td><code>NONVAC</code></td><td><code>nonvac_all_hypotheses</code></td><td>Concrete <code>0 &ne; 1</code> witnesses (<code>ModP 2..13</code>, <code>Fin 3 &rarr; ModP 13</code> for <code>T3i</code>, <code>GF4</code>, <code>Int</code>; all D<sub>5</sub>..D<sub>9</sub> &amp; factorials)</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T5a</code></td><td><code>t5a_extension_field_passive2_iff</code></td><td>Closes <code>O3</code>: exact linear-algebraic IFF characterizing x<sup>d</sup> &in; RP<sup>pass</sup><sub>K</sub>(2, t) over every finite field K = F<sub>p<sup>e</sup></sub> via Lucas shadow span</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T5b</code></td><td><code>t5b_subgroup_collapse_bound</code></td><td>Multiplicative subgroup DFT collapse over F<sub>p<sup>e</sup></sub>: subgroup of order m separating d from its strict Lucas shadows yields passive 2-reg program in &le; m+1 accesses</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T5c</code></td><td><code>t5c_gf9_subgroup_collapse_witness</code></td><td>Zero-Mathlib F<sub>9</sub> witness (x<sup>2</sup>+1 irreducible over F<sub>3</sub>): x<sup>10</sup> &in; RP<sup>pass</sup><sub>F<sub>9</sub></sub>(2, 3) (subgroup {&plusmn;1}, m=2) and x<sup>5</sup> &in; RP<sup>pass</sup><sub>F<sub>9</sub></sub>(2, 9) while x<sup>8</sup> &notin; RP<sup>pass</sup><sub>F<sub>9</sub></sub>(2, t)</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T6a</code></td><td><code>t6a_trotter_bounce_closed_loop</code></td><td>Universal all-(a, m) 1/m-Trotter bounce identity for closed-loop catalytic register updates</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V2"><td><code>T6b</code></td><td><code>t6b_four_reg_6call_x13</code></td><td>Shatters <code>O2</code> &amp; breaks 0.70: explicit 4-register 6-access program <code>prog4r_6call_x13</code> for x<sup>13</sup> with D<sub>46</sub> = 2<sup>20</sup>&middot;3<sup>9</sup>&middot;5<sup>10</sup> (bad primes strictly {2, 3, 5})</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T6c</code></td><td><code>t6c_four_reg_exponent_shatter</code></td><td>Exact integer proof: log<sub>13</sub> 6 &approx; 0.69856 &lt; 51/73 &lt; 7/10 &lt; log<sub>19</sub> 8 &lt; 17/24 &lt; log<sub>7</sub> 4, with t = 6 unique integer minimizer of log<sub>3t&minus;5</sub> t</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V2"><td><code>T6d</code></td><td><code>t6d_five_reg_powering_sub070</code></td><td>5-register passive powering for all N &ge; 1 in &lt; 39&middot;N<sup>log<sub>13</sub> 6</sup> (&lt; 39&middot;N<sup>0.6986</sup>) input accesses whenever 2, 3, 5 are invertible</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T7a</code></td><td><code>t7a_three_reg_trotter_quad_family</code></td><td>Upgrades <code>R3</code>: pure quadratic (deg<sub>w</sub> = 2) Trotter 3-reg family for x<sup>9</sup> (6 calls), x<sup>13</sup> (8 calls), x<sup>17</sup> (10 calls) with smooth bad primes {2,3,5} / {2,3,5,7}</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T7b</code></td><td><code>t7b_noncomm_sym_lift_matrix_pow13</code></td><td>Machine-checked Vinciguerra &sect;4.4 symmetrization lift <code>symLift</code> over <code>Mat m R</code> collapsing A<sup>13</sup> registers from &Theta;(m<sup>12</sup>) to 3m<sup>2</sup> + C(m<sup>2</sup>+1, 2) = O(m<sup>4</sup>) (&Theta;(m<sup>8</sup>) collapse) + O(m<sup>6</sup>) sub-0.70 lift</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T7c</code></td><td><code>t7c_noncomm_mat_powering_all_N</code></td><td>All-N matrix powering A<sup>N</sup> in the non-commutative ring <code>Mat m R</code> via the commutative subalgebra <code>SubalgGen A</code></td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T8a</code></td><td><code>t8a_charP_three_reg_3call_frobenius_sum</code></td><td>3-register 3-access char-p program for x<sup>p<sup>a</sup>+p<sup>b</sup></sup> proving D<sup>pass</sup><sub>3,F<sub>p</sub></sub>(3) = &infin; and x<sup>3</sup> &in; RP<sup>pass</sup><sub>F<sub>2</sub></sub>(3, 3)</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T8b</code></td><td><code>t8b_charP_hypercube_weight_k</code></td><td>Char-p weight-k hypercube powering of x<sup>&sum; p<sup>a<sub>i</sub></sup></sup> in k+1 registers and 2<sup>k</sup>&minus;1 input accesses</td><td>3 standard</td></tr>
+          <tr data-fam="V2"><td><code>T8c</code></td><td><code>t8c_ben_or_cleve_three_reg_ncring</code></td><td>Machine-checked Ben-Or&ndash;Cleve (1992) 3-register non-commutative product x<sub>0</sub>&cdots;x<sub>2<sup>k</sup>&minus;1</sub> over any <code>NCRing</code> in 4<sup>k</sup> operations</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V2"><td><code>T9a</code></td><td><code>t9a_catalytic_reversible_bijection</code></td><td>Every syntactically valid catalytic register program compiles to a two-sided reversible bijection (classical permutation unitary)</td><td><code>propext</code>, <code>Quot.sound</code></td></tr>
+          <tr data-fam="V2"><td><code>T9b</code></td><td><code>t9b_quantum_catalytic_phase_kickback</code></td><td>Exact quantum catalytic phase kickback with zero entanglement and mixed-state catalytic density invariance (Buhrman et al., TQC 2025 bridge)</td><td><strong>0 axioms</strong></td></tr>
+          <tr data-fam="V2"><td><code>T9c</code></td><td><code>t9c_quantum_clifford_separation</code></td><td>F<sub>2</sub> passive 2-register vs. 3-register Clifford-hierarchy separation (degree-3 C<sup>2</sup>Z impossible at r=2, achievable at r=3 in 3 calls) + zero-ancilla T4 level-2<sup>k</sup> gate C<sup>2<sup>k</sup>&minus;1</sup>Z</td><td>3 standard</td></tr>
+          <tr data-fam="NV"><td><code>NONVAC</code></td><td><code>nonvac_all_hypotheses</code></td><td>Concrete <code>0 &ne; 1</code> witnesses (<code>ModP 2..17</code>, <code>Fin 3 &rarr; ModP 13</code>, <code>GF4</code>, <code>GF9</code>, non-commuting <code>Mat 2 (ModP 7)</code>, <code>pauliZChar</code>, <code>Int</code>; all denominators)</td><td>3 standard</td></tr>
         </tbody>
       </table>
     </div>
@@ -730,7 +747,7 @@ node catalytic-engine.js bench</code></pre>
   <div class="card">
     <h2>5-Second Axiom &amp; Provenance Verification</h2>
     <details open>
-      <summary>Verbatim <code>lake env lean VerifyAxioms.lean</code> Output (24/24 Declarations)</summary>
+      <summary>Verbatim <code>lake env lean VerifyAxioms.lean</code> Output (40/40 Declarations)</summary>
       <pre><code>'Catalytic.Solution.t1_digit_sum_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t1a_two_access_frobenius_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t1b_f2_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -753,6 +770,22 @@ node catalytic-engine.js bench</code></pre>
 'Catalytic.Solution.t3h_four_reg_powering' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t3i_streaming_frequency_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.t4_balanced_multilinear_product' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t5a_extension_field_passive2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t5b_subgroup_collapse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t5c_gf9_subgroup_collapse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t6a_trotter_bounce_closed_loop' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t6b_four_reg_6call_x13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t6c_four_reg_exponent_shatter' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t6d_five_reg_powering_sub070' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t7a_three_reg_trotter_quad_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t7b_noncomm_sym_lift_matrix_pow13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t7c_noncomm_mat_powering_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t8a_charP_three_reg_3call_frobenius_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t8b_charP_hypercube_weight_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.Solution.t8c_ben_or_cleve_three_reg_ncring' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t9a_catalytic_reversible_bijection' depends on axioms: [propext, Quot.sound]
+'Catalytic.Solution.t9b_quantum_catalytic_phase_kickback' does not depend on any axioms
+'Catalytic.Solution.t9c_quantum_clifford_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.Solution.prove_all_catalytic_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Catalytic.NonVacuity.nonvac_all_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
     </details>

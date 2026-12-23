@@ -5,7 +5,7 @@ public import Challenge
 public import Catalytic
 
 /-!
-# Verified Solutions to All 22 Formalized Theorems (`T1`–`T4`, Corollaries, and Soundness/Completeness Bridges)
+# Verified Solutions to All 38 Formalized Theorems (`T1`–`T9`, Corollaries, Bridges, and `v2.0.0` Frontiers)
 
 All proofs are kernel-checked in pure Lean 4.35.0 with zero external dependencies and only the three standard Lean axioms.
 -/
@@ -105,7 +105,63 @@ public theorem t4_balanced_multilinear_product : T4_BalancedMultilinearProduct :
                     balancedProdProg_usesOnly k target sign pool offset op hop⟩,
      fun R _ xs st => balancedProdProg_clean (R := R) k target sign pool offset hpool hnd xs st⟩
 
-/-- Single master conjunction bundling all 22 verified theorems for one-shot external kernel export. -/
+public theorem t5a_extension_field_passive2_iff : T5a_ExtensionFieldPassive2Iff :=
+  fun K p q _ d hd => extension_field_passive2_iff (K := K) (p := p) (q := q) d hd
+
+public theorem t5b_subgroup_collapse_bound : T5b_SubgroupCollapseBound :=
+  fun K p q _ m d hm hdvd hd hsep => subgroup_collapse_bound (K := K) (p := p) (q := q) m d hm hdvd hd hsep
+
+public theorem t5c_gf9_subgroup_collapse_witness : T5c_GF9SubgroupCollapseWitness :=
+  gf9_subgroup_collapse_witness
+
+public theorem t6a_trotter_bounce_closed_loop : T6a_TrotterBounceClosedLoop :=
+  fun R _ a m hm invM hinv x P => trotter_bounce_closed_loop (R := R) a m hm invM hinv x P
+
+public theorem t6b_four_reg_6call_x13 : T6b_FourReg6CallX13 :=
+  fun R _ invD hinv => four_reg_6call_x13 (R := R) invD hinv
+
+public theorem t6c_four_reg_exponent_shatter : T6c_FourRegExponentShatter :=
+  four_reg_exponent_shatter
+
+public theorem t6d_five_reg_powering_sub070 : T6d_FiveRegPoweringSub070 :=
+  fun R _ N hN invD46 invF12 invFL hD46 hF12 hFL =>
+    five_reg_powering_sub070 (R := R) N hN invD46 invF12 invFL hD46 hF12 hFL
+
+public theorem t7a_three_reg_trotter_quad_family : T7a_ThreeRegTrotterQuadFamily :=
+  fun R _ => three_reg_trotter_quad_family (R := R)
+
+public theorem t7b_noncomm_sym_lift_matrix_pow13 : T7b_NoncommSymLiftMatrixPow13 :=
+  ⟨matrix_lift_quad_register_count,
+   fun b R M _ _ invF13 hF13 a e =>
+     noncomm_sym_lift_matrix_pow13 (b := b) (R := R) (M := M) invF13 hF13 a e⟩
+
+public theorem t7c_noncomm_mat_powering_all_N : T7c_NoncommMatPoweringAllN :=
+  fun m R _ A N hN invD46 invF12 invFL hD46 hF12 hFL =>
+    noncomm_mat_powering_all_N (m := m) (R := R) A N hN invD46 invF12 invFL hD46 hF12 hFL
+
+public theorem t8a_charP_three_reg_3call_frobenius_sum : T8a_CharPThreeReg3CallFrobeniusSum :=
+  fun R _ p hp hchar a b => charP_three_reg_3call_frobenius_sum (R := R) (p := p) hp hchar a b
+
+public theorem t8b_charP_hypercube_weight_k : T8b_CharPHypercubeWeightK :=
+  fun R _ p hp hchar k es => charP_hypercube_weight_k (R := R) (p := p) hp hchar k es
+
+public theorem t8c_ben_or_cleve_three_reg_ncring : T8c_BenOrCleveThreeRegNCRing :=
+  fun M _ k dst ctrl aux offset pos hdc hda hca =>
+    ⟨bocProdProg_length k dst ctrl aux offset pos,
+     bocProdProg_valid k dst ctrl aux offset pos hdc hda hca,
+     fun xs st => ben_or_cleve_three_reg_ncring (M := M) k dst ctrl aux offset pos hdc hda hca xs st⟩
+
+public theorem t9a_catalytic_reversible_bijection : T9a_CatalyticReversibleBijection :=
+  fun R _ => catalytic_reversible_bijection (R := R)
+
+public theorem t9b_quantum_catalytic_phase_kickback : T9b_QuantumCatalyticPhaseKickback :=
+  fun R W C _ _ χ f U U_inv hU hL hR =>
+    quantum_catalytic_phase_kickback (R := R) (W := W) (C := C) χ f U U_inv hU hL hR
+
+public theorem t9c_quantum_clifford_separation : T9c_QuantumCliffordHierarchySeparation :=
+  quantum_clifford_hierarchy_catalytic_separation
+
+/-- Single master conjunction bundling all 38 verified theorems for one-shot external kernel export. -/
 public theorem prove_all_catalytic_theorems :
     T1_DigitSumDichotomy ∧
     T1a_TwoAccessFrobeniusCollapse ∧
@@ -128,7 +184,23 @@ public theorem prove_all_catalytic_theorems :
     T3g_ThreeReg9CallX15 ∧
     T3h_FourRegPowering ∧
     T3i_StreamingFrequencyMoment ∧
-    T4_BalancedMultilinearProduct :=
+    T4_BalancedMultilinearProduct ∧
+    T5a_ExtensionFieldPassive2Iff ∧
+    T5b_SubgroupCollapseBound ∧
+    T5c_GF9SubgroupCollapseWitness ∧
+    T6a_TrotterBounceClosedLoop ∧
+    T6b_FourReg6CallX13 ∧
+    T6c_FourRegExponentShatter ∧
+    T6d_FiveRegPoweringSub070 ∧
+    T7a_ThreeRegTrotterQuadFamily ∧
+    T7b_NoncommSymLiftMatrixPow13 ∧
+    T7c_NoncommMatPoweringAllN ∧
+    T8a_CharPThreeReg3CallFrobeniusSum ∧
+    T8b_CharPHypercubeWeightK ∧
+    T8c_BenOrCleveThreeRegNCRing ∧
+    T9a_CatalyticReversibleBijection ∧
+    T9b_QuantumCatalyticPhaseKickback ∧
+    T9c_QuantumCliffordHierarchySeparation :=
   ⟨t1_digit_sum_dichotomy,
    t1a_two_access_frobenius_collapse,
    t1b_f2_saturation,
@@ -150,6 +222,22 @@ public theorem prove_all_catalytic_theorems :
    t3g_three_reg_9call_x15,
    t3h_four_reg_powering,
    t3i_streaming_frequency_moment,
-   t4_balanced_multilinear_product⟩
+   t4_balanced_multilinear_product,
+   t5a_extension_field_passive2_iff,
+   t5b_subgroup_collapse_bound,
+   t5c_gf9_subgroup_collapse_witness,
+   t6a_trotter_bounce_closed_loop,
+   t6b_four_reg_6call_x13,
+   t6c_four_reg_exponent_shatter,
+   t6d_five_reg_powering_sub070,
+   t7a_three_reg_trotter_quad_family,
+   t7b_noncomm_sym_lift_matrix_pow13,
+   t7c_noncomm_mat_powering_all_N,
+   t8a_charP_three_reg_3call_frobenius_sum,
+   t8b_charP_hypercube_weight_k,
+   t8c_ben_or_cleve_three_reg_ncring,
+   t9a_catalytic_reversible_bijection,
+   t9b_quantum_catalytic_phase_kickback,
+   t9c_quantum_clifford_separation⟩
 
 end Catalytic.Solution

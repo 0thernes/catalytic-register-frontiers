@@ -37,7 +37,7 @@ run_lean() {
 import pathlib, re, sys
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 lines = [ln.strip() for ln in pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if ln.strip()]
-assert len(lines) == 24, f"Expected 24 audited axiom lines, got {len(lines)}"
+assert len(lines) == 40, f"Expected 40 audited axiom lines, got {len(lines)}"
 for ln in lines:
     if ln.endswith("does not depend on any axioms"):
         continue
@@ -45,7 +45,7 @@ for ln in lines:
     assert m, f"Unrecognized axiom line: {ln}"
     extra = {tok.strip() for tok in m.group(1).split(",") if tok.strip()} - allowed
     assert not extra, f"Disallowed axioms {extra} in: {ln}"
-print(f"Strict 3-axiom allowlist verified on {len(lines)}/24 declarations.")
+print(f"Strict 3-axiom allowlist verified on {len(lines)}/40 declarations.")
 PYEOF
     lake env leanchecker --fresh Solution
     lake env leanchecker-paranoid Solution
@@ -62,13 +62,14 @@ PYEOF
 }
 
 run_experiments() {
-  step "Run all 4 exact-arithmetic and SAT companion experiments"
+  step "Run all 5 exact-arithmetic and SAT companion experiments"
   (
     cd "$REPO"
     "$PYTHON" experiments/exp1_digit_sum_dichotomy.py
     "$PYTHON" experiments/exp2_three_register_breakthrough.py
     "$PYTHON" experiments/exp3_bilinear_and_balanced.py
     "$PYTHON" experiments/exp4_boolean_mc_companion.py
+    "$PYTHON" experiments/exp5_v2_frontiers.py
   )
 }
 
@@ -81,7 +82,7 @@ run_tests() {
 }
 
 run_figures() {
-  step "Generate 3 deterministic vector PDF figures"
+  step "Generate 4 deterministic vector PDF figures"
   (
     cd "$REPO"
     "$PYTHON" scripts/make_figures.py

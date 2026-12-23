@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """
 Deterministic publication-grade vector PDF figure generator for catalytic-register-frontiers.
-Produces 3 vector PDFs in paper/figures/ with CreationDate=None for byte-level reproducibility.
+Produces 4 vector PDFs in paper/figures/ with CreationDate=None for byte-level reproducibility.
 
 Epistemic note (Playbook #14 — numerical_approximation):
   All floating-point NumPy/matplotlib calculations in this file are strictly
@@ -12,6 +12,7 @@ Epistemic note (Playbook #14 — numerical_approximation):
 
 from __future__ import annotations
 
+import math
 import pathlib
 
 import matplotlib
@@ -286,12 +287,84 @@ def make_fig3() -> None:
     print(f"Wrote {out}")
 
 
+def make_fig4() -> None:
+    """Fig 4: v2.0.0 r=4 Sub-0.70 Exponent Shatter (T6) & Matrix Register Collapse (T7)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.65), dpi=300)
+
+    # Panel A: r = 4 exponent curve log_{3t - 5}(t) breaking 0.70 at t = 6
+    tc = np.linspace(4.0, 13.5, 300)
+    eps4 = np.log(tc) / np.log(3.0 * tc - 5.0)
+    ax1.plot(tc, eps4, "-", color=C_BLUE, lw=1.7, label=r"$r=4$ Trotter curve $\log_{3t-5} t$")
+
+    ti = np.arange(4, 14)
+    ei = np.log(ti) / np.log(3.0 * ti - 5.0)
+    ax1.scatter([4], [ei[0]], color=C_ORANGE, marker="D", s=52, zorder=5,
+                label=rf"Vinciguerra ($t=4$): $\log_7 4 = {ei[0]:.5f}$")
+    ax1.scatter([6], [ei[2]], color=C_GREEN, marker="*", s=140, zorder=6,
+                label=rf"Lean T6b ($t=6$): $\log_{{13}} 6 = {ei[2]:.5f}$")
+    ax1.scatter([8], [ei[4]], color=C_BLUE, s=46, zorder=5,
+                label=rf"Trotter $m=4$ ($t=8$): $\log_{{19}} 8 = {ei[4]:.5f}$")
+    ax1.scatter([5, 7, 9, 10, 11, 12, 13], [ei[k - 4] for k in (5, 7, 9, 10, 11, 12, 13)],
+                color=C_GREY, s=22, alpha=0.65, zorder=4,
+                label=r"Other $t \geq 4$ (Lean T6c $\min$ at $t=6$)")
+
+    ax1.axhline(0.70, color=C_RED, linestyle="--", lw=1.2, label=r"$0.70$ exponent barrier ($7/10$)")
+    ax1.axhline(51.0 / 73.0, color=C_PURPLE, linestyle=":", lw=1.1,
+                label=r"Lean T6c separator $51/73 \approx 0.69863$")
+    ax1.annotate("Shatters O2 & 0.70!\n" + r"($D_{46} = 2^{20}3^9 5^{10}$)",
+                 xy=(6, ei[2]), xytext=(8.6, 0.7035),
+                 fontsize=7.8, color=C_GREEN, fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.1))
+
+    ax1.set_xlim(3.6, 13.5)
+    ax1.set_ylim(0.694, 0.748)
+    ax1.set_xticks(range(4, 14))
+    ax1.set_xlabel(r"Base loop input accesses $t$")
+    ax1.set_ylabel(r"Powering / matrix-call exponent $\varepsilon_4(t)$")
+    ax1.set_title(r"(a) Theorem T6: $r=4$ Sub-$0.70$ Shatter ($t=6 \to x^{13}$)")
+    ax1.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=6.6)
+    ax1.grid(alpha=0.25)
+
+    # Panel B: Matrix powering scalar-register collapse O(m^4) vs Theta(m^12)
+    ms = np.arange(2, 9)
+    regs_v1_deg6 = np.array([2 * m * m + (math.comb(m * m + 6, 6) - 1) for m in ms], dtype=float)
+    regs_v2_r4_deg3 = np.array([2 * m * m + (math.comb(m * m + 3, 3) - 1) for m in ms], dtype=float)
+    regs_v2_r3_deg2 = np.array([3 * m * m + math.comb(m * m + 1, 2) for m in ms], dtype=float)
+
+    ax2.semilogy(ms, regs_v1_deg6, "s--", color=C_RED, lw=1.6, markersize=5.2,
+                 label=r"v1.1.0 $r=3$ ($d=6$): $\Theta(m^{12})$ scalars ($\log_{13} 8$)")
+    ax2.semilogy(ms, regs_v2_r4_deg3, "^-.", color=C_BLUE, lw=1.7, markersize=5.5,
+                 label=r"v2.0.0 $r=4$ (T6b): $O(m^6)$ scalars ($\log_{13} 6 < 0.70$)")
+    ax2.semilogy(ms, regs_v2_r3_deg2, "o-", color=C_GREEN, lw=2.0, markersize=6.0,
+                 label=r"v2.0.0 $r=3$ (T7a): $O(m^4)$ scalars ($\log_{13} 8$)")
+
+    ax2.annotate(r"$\Theta(m^8)$ collapse!" + "\n" + r"$m=8$: $5.77\times 10^4\times$ fewer",
+                 xy=(8, regs_v2_r3_deg2[-1]), xytext=(5.35, 2.0e5),
+                 fontsize=7.6, color=C_GREEN, fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.0))
+
+    ax2.set_xticks(ms)
+    ax2.set_ylim(10, 6e8)
+    ax2.set_xlabel(r"Matrix dimension $m$ ($A \in M_m(R)$)")
+    ax2.set_ylabel("Scalar catalytic registers (log scale)")
+    ax2.set_title(r"(b) Theorem T7: Matrix-Lift Register Collapse ($A^{13}$)")
+    ax2.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.9)
+    ax2.grid(alpha=0.25)
+
+    fig.tight_layout(pad=1.2)
+    out = FIG_DIR / "fig4_v2_r4_shatter_and_matrix_collapse.pdf"
+    fig.savefig(out, format="pdf", metadata={"CreationDate": None})
+    plt.close(fig)
+    print(f"Wrote {out}")
+
+
 def main() -> None:
     setup_style()
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     make_fig1()
     make_fig2()
     make_fig3()
+    make_fig4()
 
 
 if __name__ == "__main__":

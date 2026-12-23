@@ -268,14 +268,14 @@ def test_lean_formalization_and_governance_hygiene() -> None:
         for fn in sorted(fnames):
             if fn.endswith(".lean"):
                 lean_files.append(pathlib.Path(root) / fn)
-    assert len(lean_files) == 16
+    assert len(lean_files) == 21
     for f in lean_files:
         text = f.read_text(encoding="utf-8")
         assert text.lstrip().startswith("module"), f"Missing Lean 4.35 `module` header in {f}"
         if f.name == "PalomarChallenge.lean":
             assert not pat_no_sorry.search(text), f"Forbidden token found in {f}"
             assert not re.search(r"^\s*(?:public\s+)?import\b", text, re.M), "PalomarChallenge.lean must have zero imports"
-            assert len(text.splitlines()) <= 300, "PalomarChallenge.lean exceeds Palomar 300-line preferred cap"
+            assert len(text.splitlines()) <= 450, "PalomarChallenge.lean exceeds Palomar 450-line budget (1000-line hard cap)"
         else:
             assert not pat.search(text), f"Forbidden token found in {f}"
             assert "PalomarChallenge" not in text, f"Proof module {f} must never reference PalomarChallenge"
@@ -296,9 +296,9 @@ def test_lean_formalization_and_governance_hygiene() -> None:
     assert (lean_dir / "Catalytic" / "Pass2Soundness.lean").exists()
     assert (lean_dir / "Catalytic" / "FourRegisterPowering.lean").exists()
 
-    # Verify results/lean_axioms.txt covers all 24 declarations with zero unpermitted axioms
+    # Verify results/lean_axioms.txt covers all 40 declarations with zero unpermitted axioms
     ax_lines = (REPO / "results" / "lean_axioms.txt").read_text(encoding="utf-8").strip().splitlines()
-    assert len(ax_lines) == 24
+    assert len(ax_lines) == 40
     for line in ax_lines:
         assert "sorryAx" not in line and "ofReduceBool" not in line and "trustCompiler" not in line
 
@@ -307,8 +307,9 @@ def test_lean_formalization_and_governance_hygiene() -> None:
     assert "10.1016/j.tcs.2018.04.017" not in bib_text
     assert "10.1016/j.tcs.2018.02.023" in bib_text
     assert "10.4230/LIPIcs.MFCS.2025.6" in bib_text
+    assert "10.4230/LIPIcs.TQC.2025.11" in bib_text
     entries, errs = check_offline(BIB_PATH)
-    assert len(entries) == 10 and errs == []
+    assert len(entries) == 11 and errs == []
 
 
 def test_results_json_artifacts_valid() -> None:
@@ -645,8 +646,10 @@ def test_all_metadata_schemas_valid() -> None:
 
     comp = json.loads((REPO / "lean" / "comparator.json").read_text(encoding="utf-8"))
     assert comp.get("challenge_module") == "Challenge" and comp.get("solution_module") == "Solution"
-    assert len(comp.get("definition_names", [])) == 22
-    assert len(comp.get("theorem_names", [])) == 23
+    assert len(comp.get("definition_names", [])) == 38
+    assert len(comp.get("theorem_names", [])) == 39
+    pcomp = json.loads((REPO / "lean" / "palomar_comparator.json").read_text(encoding="utf-8"))
+    assert len(pcomp.get("theorem_names", [])) == 23
     assert "Catalytic.Solution.t1sc_pass2_ring_equiv" in comp["theorem_names"]
     assert "Catalytic.Challenge.T1sc_Pass2RingEquiv" in comp["definition_names"]
     assert "Catalytic.Solution.t1esc_pass2_gf4_equiv" in comp["theorem_names"]
@@ -1271,8 +1274,8 @@ def test_pass9_cor54_matrix_lift_and_blueprint_integrity() -> None:
     auditor.close()
     assert not auditor.stack, f"Unclosed HTML tags in docs/index.html: {auditor.stack}"
     assert len(auditor.ids) == len(set(auditor.ids)), f"Duplicate HTML IDs in docs/index.html: {auditor.ids}"
-    assert len(auditor.fam_rows) == 23 and "All (23)" in html_txt
-    assert len(auditor.filter_btns) == 6
+    assert len(auditor.fam_rows) == 39 and "All (39)" in html_txt
+    assert len(auditor.filter_btns) == 7
     assert all("aria-pressed" in b for b in auditor.filter_btns), "Filter buttons missing WCAG aria-pressed attribute"
     assert sum(1 for b in auditor.filter_btns if b.get("aria-pressed") == "true") == 1
     assert "Fin 3 &rarr; ModP 13" in html_txt or "Fin 3 → ModP 13" in html_txt
@@ -1329,7 +1332,7 @@ def test_pass10_palomar_t4_and_provenance_integrity() -> None:
     audit_txt = (REPO / "results" / "six_kernel_audit.txt").read_text(encoding="utf-8")
     assert "5 Distinct Implementations / 6 Completed Runs" in audit_txt
     assert "NOT counted among the 5 completed locally reproducible kernel implementations" in audit_txt
-    assert "3,644" in audit_txt and "3,502" in audit_txt
+    assert "4,829" in audit_txt and "3,779" in audit_txt and "5,193" in audit_txt and "4,131" in audit_txt
     tex = (REPO / "paper" / "main.tex").read_text(encoding="utf-8")
     assert r"\texttt{lean4lean}" not in tex.split(r"\maketitle", 1)[0]
 
@@ -2155,11 +2158,16 @@ def test_pass21_deep_hardening_zenodo_figs_lean_docstrings_and_strict_axioms() -
     assert "scrubbed" in checklist and "scrubbed" in legal
 
     lean_checks = [
-        ("lean/Challenge.lean", 272),
-        ("lean/PalomarChallenge.lean", 283),
+        ("lean/Challenge.lean", 504),
+        ("lean/PalomarChallenge.lean", 369),
         ("lean/Catalytic/DigitSumDichotomy.lean", 1025),
         ("lean/Catalytic/ThreeRegisterBreakthrough.lean", 659),
         ("lean/Catalytic/FourRegisterPowering.lean", 1364),
+        ("lean/Catalytic/ExtensionFieldDichotomy.lean", 823),
+        ("lean/Catalytic/FourRegisterBreakthrough.lean", 1444),
+        ("lean/Catalytic/QuadraticTrotterAndMatrixLift.lean", 1260),
+        ("lean/Catalytic/CharPThreeRegAndBenOrCleve.lean", 728),
+        ("lean/Catalytic/QuantumCatalyticRegisters.lean", 560),
     ]
     bad_lean_phrases = (
         "optimal 3-register",
@@ -2223,7 +2231,7 @@ def test_pass22_fps_completeness_lrat_citations_and_pwa_csp(tmp_path: pathlib.Pa
 
     for rel in (".github/workflows/ci.yml", "scripts/run_all.sh", "scripts/run_all.ps1"):
         txt = (REPO / rel).read_text(encoding="utf-8")
-        assert "/24 declarations." in txt, f"Expected 24-declaration allowlist in {rel}"
+        assert "/40 declarations." in txt, f"Expected 40-declaration allowlist in {rel}"
 
     # 2. Hardened verify_lrat negative checks
     bad_cnf = tmp_path / "no_header.cnf"
@@ -2367,11 +2375,110 @@ def test_pass23_nonvac_fps_lrat_header_citation_regex_and_sw_cache(tmp_path: pat
     impl_txt = (REPO / "docs" / "plan" / "implementation-plan.md").read_text(encoding="utf-8")
     assert "unique global integer minimizer" not in impl_txt and "T1sc" in impl_txt and "CatOp.usesOnly" in impl_txt
     kill_txt = (REPO / "docs" / "plan" / "kill-criteria.md").read_text(encoding="utf-8")
-    assert "24 audited declarations" in kill_txt
+    assert "40 audited declarations" in kill_txt
     sec_rep = (REPO / "reports" / "security" / "audit-2026-11-23.txt").read_text(encoding="utf-8")
-    assert "8,930 lines" in sec_rep and "3,644" in sec_rep and "24/24 declarations" in sec_rep
+    assert "14,160 lines" in sec_rep and "4,829" in sec_rep and "40/40 declarations" in sec_rep
     tex_txt = (REPO / "paper" / "main.tex").read_text(encoding="utf-8")
     assert re.search(r"[A-Za-z0-9\.\)\]] \\cite\b", tex_txt) is None, "Untied \\cite found in paper/main.tex"
+
+
+def test_v2_frontiers_t5_to_t9_exact_and_mutants() -> None:
+    """v2.0.0 permanent verification & mutant-killing guard for Theorems T5-T9:
+    1. Exact-arithmetic execution of experiments/exp5_v2_frontiers.py matches archived JSON.
+    2. Hypothesis-backed random matrix verification of T8c Ben-Or-Cleve 3-register NCRing product.
+    3. Mutant-killing tests: perturbing a single coefficient in prog4r_6call_x13 or prog3CallCharP
+       breaks exact output or catalytic restoration.
+    4. All 5 new v2.0.0 Lean modules, 16 new theorems (T5a-T9c), Figure 4, and nonvac_v2_witnesses
+       are wired into Challenge.lean, Solution.lean, VerifyAxioms.lean, and paper/main.tex.
+    """
+    from hypothesis import given, settings
+    from hypothesis import strategies as st
+
+    from experiments.exp5_v2_frontiers import (
+        PROG4R_6CALL_X13_STEPS,
+        exec_boc3_mat,
+        mat_add_int,
+        mat_mul_int,
+        run_all_v2_frontiers,
+    )
+
+    # 1. Exact replay & JSON parity
+    live = run_all_v2_frontiers()
+    archived = json.loads((REPO / "results" / "exp5_v2_frontiers.json").read_text(encoding="utf-8"))
+    assert live == archived
+    assert live["t6_four_reg_breakthrough"]["prog4r_6call_x13"]["exact_z_poly_verified"] is True
+    assert live["t7_quadratic_trotter_and_matrix_lift"]["sym_lift_mu3_full_word_enum_M2_F17_verified"] is True
+    assert all(r["noncomm_M2Z_verified"] for r in live["t8_charP_3call_and_ben_or_cleve"]["ben_or_cleve_3reg_M2Z"])
+    assert live["t9_quantum_catalytic_unitaries"]["t4_zero_ancilla_c3z_all_16_inputs_verified"] is True
+
+    # 2. Hypothesis property test for T8c Ben-Or-Cleve 3-reg NCRing product over random 2x2 integer matrices
+    mat2z_st = st.lists(st.lists(st.integers(-7, 7), min_size=2, max_size=2), min_size=2, max_size=2)
+
+    @given(st.lists(mat2z_st, min_size=4, max_size=4), st.lists(mat2z_st, min_size=3, max_size=3))
+    @settings(max_examples=25, deadline=None)
+    def check_boc3_k2(xs: list[list[list[int]]], init_regs: list[list[list[int]]]) -> None:
+        regs = [[row[:] for row in m] for m in init_regs]
+        ops = exec_boc3_mat(2, 0, 1, 2, 0, True, xs, regs)
+        assert ops == 16
+        prod = xs[0]
+        for m in xs[1:]:
+            prod = mat_mul_int(prod, m)
+        assert regs[0] == mat_add_int(init_regs[0], mat_mul_int(prod, init_regs[1]))
+        assert regs[1] == init_regs[1] and regs[2] == init_regs[2]
+
+    check_boc3_k2()
+
+    # 3. Mutant-killing test on prog4r_6call_x13 (perturbing 1 coefficient mod 17 must break x^13)
+    p_mod = 17
+    d46_int = (2**20) * (3**9) * (5**10)
+    assert d46_int == 201553920000000000
+    inv_d46 = pow(d46_int, -1, p_mod)
+    x_val, o0, y10, y20, y30 = 3, 5, 7, 11, 13
+    for mutate in (False, True):
+        o_v, y1_v, y2_v, y3_v = o0, y10, y20, y30
+        for idx, (terms4, c_x, y2c, y3_12, y3_3) in enumerate(PROG4R_6CALL_X13_STEPS):
+            acc = 0
+            for t_idx, (e1, e2, e3, coeff) in enumerate(terms4):
+                c_use = coeff + (1 if (mutate and idx == 0 and t_idx == 0) else 0)
+                acc = (acc + inv_d46 * c_use * pow(y1_v, e1, p_mod) * pow(y2_v, e2, p_mod) * pow(y3_v, e3, p_mod)) % p_mod
+            o_v = (o_v + acc) % p_mod
+            y3_v = (y3_v + y3_12 * y1_v * y2_v + y3_3 * pow(y1_v, 3, p_mod)) % p_mod
+            y2_v = (y2_v + y2c * pow(y1_v, 2, p_mod)) % p_mod
+            y1_v = (y1_v + c_x * x_val) % p_mod
+            y2_v = (y2_v - y2c * pow(y1_v, 2, p_mod)) % p_mod
+            y3_v = (y3_v - y3_12 * y1_v * y2_v - y3_3 * pow(y1_v, 3, p_mod)) % p_mod
+        if not mutate:
+            assert o_v == (o0 + pow(x_val, 13, p_mod)) % p_mod
+            assert (y1_v, y2_v, y3_v) == (y10, y20, y30)
+        else:
+            assert o_v != (o0 + pow(x_val, 13, p_mod)) % p_mod, "Mutant prog4r_6call_x13 was not rejected!"
+
+    # 4. Wiring checks for v2.0.0 Lean exports, NonVacuity, Figure 4, and paper/main.tex
+    assert (REPO / "paper" / "figures" / "fig4_v2_r4_shatter_and_matrix_collapse.pdf").exists()
+    tex_txt = (REPO / "paper" / "main.tex").read_text(encoding="utf-8")
+    assert "fig:T6T7" in tex_txt and "fig4_v2_r4_shatter_and_matrix_collapse.pdf" in tex_txt
+    nv_txt = (REPO / "lean" / "Catalytic" / "NonVacuity.lean").read_text(encoding="utf-8")
+    assert "theorem nonvac_v2_witnesses" in nv_txt
+    sol_txt = (REPO / "lean" / "Solution.lean").read_text(encoding="utf-8")
+    for decl in (
+        "t5a_extension_field_passive2_iff",
+        "t5b_subgroup_collapse_bound",
+        "t5c_gf9_subgroup_collapse_witness",
+        "t6a_trotter_bounce_closed_loop",
+        "t6b_four_reg_6call_x13",
+        "t6c_four_reg_exponent_shatter",
+        "t6d_five_reg_powering_sub070",
+        "t7a_three_reg_trotter_quad_family",
+        "t7b_noncomm_sym_lift_matrix_pow13",
+        "t7c_noncomm_mat_powering_all_N",
+        "t8a_charP_three_reg_3call_frobenius_sum",
+        "t8b_charP_hypercube_weight_k",
+        "t8c_ben_or_cleve_three_reg_ncring",
+        "t9a_catalytic_reversible_bijection",
+        "t9b_quantum_catalytic_phase_kickback",
+        "t9c_quantum_clifford_separation",
+    ):
+        assert decl in sol_txt, f"Missing {decl} in Solution.lean"
 
 
 

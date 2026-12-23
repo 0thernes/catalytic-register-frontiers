@@ -2,8 +2,8 @@
 cff-version: 1.2.0
 message: "If you use this formalization, computational suite, or white paper, please cite it as below."
 type: software
-title: "Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents in Passive Catalytic Register Programs"
-version: 1.1.0
+title: "Finite-Field Dichotomies, Sub-0.70 Four-Register Trotter Powering, Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs"
+version: 2.0.0
 doi: "10.5281/zenodo.24517198"
 identifiers:
   - type: doi
@@ -18,7 +18,7 @@ identifiers:
   - type: swh
     value: "swh:1:snp:f960eeda6f145e54c0ac52538ace866a16e24085"
     description: "Software Heritage permanent archival snapshot SWHID"
-date-released: 2026-11-27
+date-released: 2026-12-23
 repository-code: "https://github.com/0thernes/catalytic-register-frontiers"
 authors:
   - family-names: Donahue
@@ -76,3 +76,22 @@ references:
     title: "Multiplicative Complexity of Vector Valued Boolean Functions"
     year: 2018
     doi: "10.1016/j.tcs.2018.02.023"
+  - type: conference-paper
+    authors:
+      - family-names: Buhrman
+        given-names: Harry
+      - family-names: Folkertsma
+        given-names: Marten
+      - family-names: Mertz
+        given-names: Ian
+      - family-names: Speelman
+        given-names: Florian
+      - family-names: Strelchuk
+        given-names: Sergii
+      - family-names: Subramanian
+        given-names: Sathyawageeswar
+      - family-names: Tupker
+        given-names: Quinten
+    title: "Quantum Catalytic Space"
+    year: 2025
+    doi: "10.4230/LIPIcs.TQC.2025.11"

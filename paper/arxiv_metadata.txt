@@ -2,7 +2,7 @@
 # arXiv Submission Metadata (Plain-Text Ready, Abstract <= 1920 chars)
 
 Title:
-Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents in Passive Catalytic Register Programs
+Finite-Field Dichotomies, Sub-0.70 Four-Register Trotter Powering, Matrix Lifts, and Quantum Catalytic Unitaries in Passive Register Programs
 
 Authors:
 Alexander S. Donahue (ORCID: 0009-0006-8168-9648)
@@ -11,16 +11,16 @@ Primary Category:
 cs.CC (Computational Complexity)
 
 Secondary Categories:
-math.CO (Combinatorics), cs.LO (Logic in Computer Science)
+math.CO (Combinatorics), cs.LO (Logic in Computer Science), quant-ph (Quantum Physics)
 
 MSC-class:
-68Q15, 68Q06, 11T06, 12E20
+68Q15, 68Q06, 11T06, 12E20, 81P68
 
 ACM-class:
 F.1.3; F.2.1; F.4.1
 
 Comments:
-15 pages, 3 vector figures. All 22 headline theorems, corollaries (including 4-register passive powering for all N >= 1 under stated invertibility hypotheses, coordinatewise powering over R^n, and explicit <= k + 2 register-set containment for T4), and bi-directional commutative-ring soundness/completeness bridges (T1s-T1esc via formal power series) plus non-vacuity witnesses (24 audited declarations across 14 zero-Mathlib Lean 4.35.0 core module files) are verified across 5 distinct kernel implementations in 6 runs (lean, leanchecker [--fresh/-paranoid], con-leche, con-ron, nanoda_bin). Preprint; not yet peer-reviewed.
+20 pages, 4 vector figures (v2.0.0). All 38 exported theorems (T1-T9, 40 audited declarations across 19 zero-Mathlib Lean 4.35.0 core module files + 23 standalone Palomar Comparator theorems) are verified across 5 distinct kernel implementations in 6 runs (lean, leanchecker [--fresh/-paranoid], con-leche, con-ron, nanoda_bin). Preprint; not yet peer-reviewed.
 
 Abstract:
-We prove new results extending Vinciguerra's operator analysis of passive-output catalytic register programs (arXiv:2609.18692); no question posed in that paper is resolved, and all main theorems are formalized from first principles in zero-Mathlib Lean 4.35.0. First, under formal-polynomial cleanliness with program constants in a prime field F_p, we prove a base-p digit-sum dichotomy: a univariate polynomial f(x) lies in RP^{pass}_{F_p}(2, t) if and only if every term x^d (d >= 2) with nonzero coefficient satisfies s_p(d) <= min(p - 1, t - 1). Thus characteristic-0 lower bounds do not extend to char. p (x^{p^m} in 2 accesses), formal polynomials with s_p(d) >= p (e.g., x^3 over F_2, though x^3 = x pointwise on F_2) have no F_p-constant program for any t, F_4 exhibits sharp extension-field separation, and d < p gives a large-characteristic analogue of Theorem 3.5. Second, we show 2-access characteristic-2 programs persist under bilinear and distinct-operand updates (x^{2^k} in k + 1 or k + 2 registers). Third, explicit three-register Pascal-row shear programs compute x^7, x^9, x^{11}, x^{13}, and x^{15} in 5..9 accesses, improving the four-register powering exponent bound from log_5 4 approx 0.86135 to log_{13} 8 approx 0.81071 (smallest among our constructed programs and unique integer minimizer of log_{2t-3} t for t >= 4, not proved optimal among all three-register programs), and tightening paper-level streaming and non-commutative matrix powering (log_7 5 approx 0.82709 via prog5_x7). Fourth, we formalize the classical four-step balanced zero-workspace bilinear product (cf. Ben-Or and Cleve 1992) in log_2 d + 2 registers and (7d^2 - 4)/3 ops, and contrast catalytic cancellation against Boolean multiplicative complexity (arXiv:2608.30238).
+We establish nine families of machine-checked results extending Vinciguerra's operator framework for passive-output catalytic register programs (arXiv:2609.18692), formalized from first principles in zero-Mathlib Lean 4.35.0 (38 exported theorems across 5 distinct verification kernels). First, under formal-polynomial cleanliness we prove the exact base-p digit-sum dichotomy over prime fields F_p (f in RP^{pass}_{F_p}(2, t) iff s_p(d) <= min(p - 1, t - 1)) and generalize feasibility to arbitrary finite fields F_q (q = p^e): x^d is feasible iff no strict Lucas shadow 1 <= b < d collides with d mod (q - 1), with separating subgroups H_m <= F_q^* collapsing access cost to t_min <= m + 1. Second, over char. 2 we give 2-access bilinear programs for x^{2^k}, and in every prime char. p we give an 8-instruction 3-register 3-access program for x^{p^a + p^b} (showing D^{pass}_{3,F_p}(3) = +infinity, refuting any char-p extension of Cor. 3.3.1), plus non-commutative Ben-Or-Cleve 3-register products (4^k ops). Third, generalizing Lemma 4.2 to a uniform symmetric 1/m-Trotter bounce yields: (i) a 4-register 6-access program computing x^{13} with bad primes strictly {2, 3, 5}, breaking the 0.70 barrier at log_{13} 6 approx 0.69856 < log_7 4 approx 0.71241 and powering x^N in < 39 N^{log_{13} 6} accesses on 5 passive registers; (ii) pure quadratic-shear r=3 Trotter programs for x^9, x^{13}, x^{17} (bad primes strictly {2, 3, 5, 7}), collapsing r=3 non-commutative matrix powering at log_{13} 8 from Theta(m^{12}) to O(m^4) scalar registers with full machine-checked matrix powering A^N. Fourth, syntactic reversibility lifts clean programs to exact zero-entanglement quantum catalytic phase-kickback unitaries and zero-ancilla level-2^k diagonal Clifford-hierarchy gates C^{2^k - 1}Z (TQC 2025). Vinciguerra Sec. 6 Q1 (D^{pass}_{r,K}(4) > 2r - 1) and char-0 upper bounds stay open.

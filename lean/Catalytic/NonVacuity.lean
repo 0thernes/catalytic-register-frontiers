@@ -10,6 +10,11 @@ public import Catalytic.BilinearFrobenius
 public import Catalytic.ThreeRegisterBreakthrough
 public import Catalytic.FourRegisterPowering
 public import Catalytic.BalancedProduct
+public import Catalytic.ExtensionFieldDichotomy
+public import Catalytic.FourRegisterBreakthrough
+public import Catalytic.CharPThreeRegAndBenOrCleve
+public import Catalytic.QuadraticTrotterAndMatrixLift
+public import Catalytic.QuantumCatalyticRegisters
 
 /-!
 # Non-Vacuity Witnesses and Adversarial Sanity Checks
@@ -243,10 +248,65 @@ theorem nonvac_T1esc_witness :
   rcases gf4_x3_in_4_accesses with ⟨prog, hacc, hclean⟩
   exact ⟨hne, prog, hacc, (pass2gf4_clean_iff_alg_exec prog (monomialGF4 3)).1 hclean⟩
 
-/-- Master non-vacuity witness bundling all theorem families (`T1`–`T4`, including `Pass2Soundness`
+/-- **Non-Vacuity Witness for T5–T9 (`v2.0.0` Frontiers):**
+Concrete non-trivial (`0 ≠ 1`) witnesses satisfying EVERY hypothesis bundle of Theorems `T5`–`T9`:
+  * `T5`: `GF9` (`0 ≠ 1`, `FiniteFieldData GF9 3 9`),
+  * `T6`: `D_46 = 201553920000000000` invertible in `ModP 7` (`inv = 6`) and in `ModP 13` (`inv = 10`, with `12!`, `2!` invertible),
+  * `T7`: `D_8_trotter = 17705420793446400000000` invertible in `ModP 11` (`inv = 4`), plus `13!`, `D_8_trotter`, `D_46` all invertible in `ModP 17` (`6, 3, 12`), AND genuine non-commutativity witness `A * B ≠ B * A` in `Mat 2 (ModP 7)`!
+  * `T8`: `prog3CallCharP 1 2` cleanly computing `x^3` in 3 accesses over `F2` (`0 ≠ 1`), plus non-commuting 2×2 matrix witness for `T8c`,
+  * `T9`: `pauliZChar` with `χ(0) = 1 ≠ -1 = χ(1)`. -/
+theorem nonvac_v2_witnesses :
+    ((0 : GF9) ≠ (1 : GF9)) ∧
+    (∃ inv46 : ModP 7 (by decide), (0 : ModP 7 (by decide)) ≠ 1 ∧
+      inv46 * CRing.intCast 201553920000000000 = 1) ∧
+    (∃ (inv46 inv12 inv2 : ModP 13 (by decide)),
+      inv46 * CRing.intCast 201553920000000000 = 1 ∧
+      inv12 * CRing.natCast (fact 12) = 1 ∧
+      inv2 * CRing.natCast (fact (baseDigits 13 (by decide) 20).length) = 1) ∧
+    (∃ (inv13f invD8t inv46 : ModP 17 (by decide)),
+      (0 : ModP 17 (by decide)) ≠ 1 ∧
+      inv13f * CRing.natCast (fact 13) = 1 ∧
+      invD8t * CRing.intCast 17705420793446400000000 = 1 ∧
+      inv46 * CRing.intCast 201553920000000000 = 1) ∧
+    (∃ A B : Mat 2 (ModP 7 (by decide)), A * B ≠ B * A) ∧
+    (pauliZChar.toFun 0 ≠ pauliZChar.toFun 1) := by
+  have hlen13 : (baseDigits 13 (by decide) 20).length = 2 := by
+    unfold baseDigits; simp; unfold baseDigits; simp
+  refine ⟨by decide, ?_, ?_, ?_, ?_, by decide⟩
+  · exact ⟨⟨6, by decide⟩, ModP.zero_ne_one 7 (by decide),
+      ModP.mul_intCast_lit_eq_one ⟨6, by decide⟩ 201553920000000000 201553920000000000 rfl (by decide)⟩
+  · refine ⟨⟨10, by decide⟩, ⟨12, by decide⟩, ⟨7, by decide⟩, ?_, ?_, ?_⟩
+    · exact ModP.mul_intCast_lit_eq_one ⟨10, by decide⟩
+        201553920000000000 201553920000000000 rfl (by decide)
+    · exact ModP.mul_natCast_eq_one ⟨12, by decide⟩ (fact 12) (by decide)
+    · rw [hlen13]
+      exact ModP.mul_natCast_eq_one ⟨7, by decide⟩ (fact 2) (by decide)
+  · refine ⟨⟨6, by decide⟩, ⟨3, by decide⟩, ⟨12, by decide⟩, ModP.zero_ne_one 17 (by decide), ?_, ?_, ?_⟩
+    · exact ModP.mul_natCast_eq_one ⟨6, by decide⟩ (fact 13) (by decide)
+    · exact ModP.mul_intCast_lit_eq_one ⟨3, by decide⟩
+        17705420793446400000000 17705420793446400000000 rfl (by decide)
+    · exact ModP.mul_intCast_lit_eq_one ⟨12, by decide⟩
+        201553920000000000 201553920000000000 rfl (by decide)
+  · let A : Mat 2 (ModP 7 (by decide)) :=
+      fun i j => if i.val = 0 ∧ j.val = 1 then 1 else 0
+    let B : Mat 2 (ModP 7 (by decide)) :=
+      fun i j => if i.val = 1 ∧ j.val = 0 then 1 else 0
+    refine ⟨A, B, fun h => ?_⟩
+    have h00 := congrFun (congrFun h ⟨0, by decide⟩) ⟨0, by decide⟩
+    have hAB : (A * B) ⟨0, by decide⟩ ⟨0, by decide⟩ = 1 := by
+      change sumR 2 (fun k => if hk : k < 2 then A ⟨0, by decide⟩ ⟨k, hk⟩ * B ⟨k, hk⟩ ⟨0, by decide⟩ else 0) = 1
+      simp [sumR, A, B, CRing.zero_add]
+    have hBA : (B * A) ⟨0, by decide⟩ ⟨0, by decide⟩ = 0 := by
+      change sumR 2 (fun k => if hk : k < 2 then B ⟨0, by decide⟩ ⟨k, hk⟩ * A ⟨k, hk⟩ ⟨0, by decide⟩ else 0) = 0
+      simp [sumR, A, B]
+    rw [hAB, hBA] at h00
+    exact ModP.zero_ne_one 7 (by decide) h00.symm
+
+/-- Master non-vacuity witness bundling all theorem families (`T1`–`T9`, including `Pass2Soundness`
 char-`p`/`GF4` hom witnesses and bivariate `FPS (FPS _)` witnesses for `T1sc`/`T1esc`, `GF4` for
-`T1e`, `D9` for `T3g`, 4-register powering for `T3h`, and concrete product-ring `Fin 3 → 𝔽_13`
-streaming frequency moments for `T3i`). -/
+`T1e`, `D9` for `T3g`, 4-register powering for `T3h`, concrete product-ring `Fin 3 → 𝔽_13`
+streaming frequency moments for `T3i`, and all `v2.0.0` witnesses `T5`–`T9` incl. non-commuting
+`Mat 2 (ModP 7)`). -/
 theorem nonvac_all_hypotheses :
     (IsPrime 2 ∧ IsPrime 3 ∧ IsPrime 5 ∧ IsPrime 7 ∧
       InRPPass2 2 2 (monomial 4) ∧ ¬ InRPPass2 2 10 (monomial 3) ∧
@@ -281,13 +341,27 @@ theorem nonvac_all_hypotheses :
           (∀ i : Fin 3, res.1 i = o i + CRing.pow (f i) 20) ∧
           res.2 = (u, r1, r2) ∧
           sumFin res.1 = sumFin o + sumFin (fun i => CRing.pow (f i) 20)) ∧
-    ((0 : Int) ≠ (1 : Int)) := by
+    ((0 : Int) ≠ (1 : Int)) ∧
+    (((0 : GF9) ≠ (1 : GF9)) ∧
+      (∃ inv46 : ModP 7 (by decide), (0 : ModP 7 (by decide)) ≠ 1 ∧
+        inv46 * CRing.intCast 201553920000000000 = 1) ∧
+      (∃ (inv46 inv12 inv2 : ModP 13 (by decide)),
+        inv46 * CRing.intCast 201553920000000000 = 1 ∧
+        inv12 * CRing.natCast (fact 12) = 1 ∧
+        inv2 * CRing.natCast (fact (baseDigits 13 (by decide) 20).length) = 1) ∧
+      (∃ (inv13f invD8t inv46 : ModP 17 (by decide)),
+        (0 : ModP 17 (by decide)) ≠ 1 ∧
+        inv13f * CRing.natCast (fact 13) = 1 ∧
+        invD8t * CRing.intCast 17705420793446400000000 = 1 ∧
+        inv46 * CRing.intCast 201553920000000000 = 1) ∧
+      (∃ A B : Mat 2 (ModP 7 (by decide)), A * B ≠ B * A) ∧
+      (pauliZChar.toFun 0 ≠ pauliZChar.toFun 1)) := by
   rcases nonvac_T3_witnesses with ⟨⟨i5, _, h5⟩, ⟨i6, _, h6⟩, ⟨i7, _, h7⟩, ⟨i8, _, h8⟩, ⟨i9, _, h9⟩⟩
   rcases nonvac_T3h_witnesses.1 with ⟨iD8, i12, i2, _, hD8, h12, h2⟩
   exact ⟨nonvac_T1_witnesses, ModP.natCast_p_eq_zero 5 (by decide), GF4.one_ne_zero,
     nonvac_T1sc_witness, nonvac_T1esc_witness, nonvac_T2_witness.1,
     ⟨i5, h5⟩, ⟨i6, h6⟩, ⟨i7, h7⟩, ⟨i8, h8⟩, ⟨i9, h9⟩, ⟨iD8, i12, i2, hD8, h12, h2⟩,
-    nonvac_T3i_witness, nonvac_T4_witness.1⟩
+    nonvac_T3i_witness, nonvac_T4_witness.1, nonvac_v2_witnesses⟩
 
 end
 

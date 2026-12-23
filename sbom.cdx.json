@@ -2,13 +2,13 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:7c64d8f1-9a21-4e65-9e08-347f5d2b1c90",
-  "version": 2,
+  "version": 3,
   "metadata": {
-    "timestamp": "2026-11-24T00:00:00Z",
+    "timestamp": "2026-12-23T00:00:00Z",
     "component": {
       "type": "application",
       "name": "catalytic-register-frontiers",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "licenses": [
         { "license": { "id": "Apache-2.0" } },
         { "license": { "id": "CC-BY-4.0" } }
